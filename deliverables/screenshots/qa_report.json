@@ -1,0 +1,18 @@
+{
+  "url": "http://127.0.0.1:8812",
+  "passed": true,
+  "desktop_overflow": false,
+  "mobile_overflow": false,
+  "console_errors": [],
+  "page_errors": [],
+  "api_failures": [],
+  "counts": {
+    "shared": 2,
+    "order_11": 5,
+    "order_12": 5,
+    "order_13": 5,
+    "order_15": 5,
+    "order_14": 5,
+    "order_16": 5
+  }
+}

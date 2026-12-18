@@ -1,0 +1,23 @@
+# Dependencies & local symlinks (no trailing slash so symlinks are ignored too)
+node_modules
+.venv/
+venv/
+
+# Runtime SQLite & logs
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Secrets & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db

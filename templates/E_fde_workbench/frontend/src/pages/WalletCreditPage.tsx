@@ -1,8 +1,9 @@
+import { InvitationTimer } from "../components/InvitationTimer";
 import { useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Coins, ShieldCheck, Sparkles } from "lucide-react";
 import {
-  tuntunApi,
+  refreshStudent, tuntunApi,
   type StudentProfile,
   type CreditBoardResponse,
   type EscrowSummary,
@@ -12,6 +13,7 @@ type Props = { activeStudentId: number; students: StudentProfile[] };
 type Order = EscrowSummary["orders"][number];
 type Credit = CreditBoardResponse["leaderboard"][number];
 const statuses: Record<string, string> = {
+  cancelled: "已取消 · 未托管",
   awaiting_owner_confirm: "等待确认",
   negotiating: "正在找同学",
   frozen: "已接单 · 积分托管中",
@@ -41,11 +43,13 @@ export default function WalletCreditPage(props: Props) {
 }
 
 function Wallet({ activeStudentId: id, students }: Props) {
+  const qc=useQueryClient();
   const [all, setAll] = useState(false);
   const [notice, setNotice] = useState("");
   const wallet = useQuery({
     queryKey: ["personal-wallet"],
     queryFn: tuntunApi.escrowSummary,
+    refetchInterval: q => q.state.data?.orders.some(o => o.status === "negotiating") ? 3000 : false,
   });
   const board = useQuery({
     queryKey: ["personal-credit"],
@@ -55,7 +59,8 @@ function Wallet({ activeStudentId: id, students }: Props) {
     mutationFn: (run: () => Promise<unknown>) => run(),
     onMutate: () => setNotice("正在更新互助单…"),
     onSuccess: async () => {
-      const results = await Promise.all([wallet.refetch(), board.refetch()]);
+      await refreshStudent(qc,id,["orders","wallet","credit"]);
+      const results = [wallet,board];
       setNotice(
         results.some((r) => r.isError)
           ? "操作成功，请刷新查看最新积分。"
@@ -194,6 +199,7 @@ function Wallet({ activeStudentId: id, students }: Props) {
                     : (names.get(o.requester_id) ?? "同学")}
                   发起 · {statuses[o.status] ?? "处理中"}
                 </p>
+                {o.status === "expired_refunded" && <p className="text-xs text-brand">{o.resolution_note}</p>}
                 {active(o) && mine(o) && (
                   <fieldset
                     disabled={action.isPending}
@@ -219,7 +225,7 @@ function Wallet({ activeStudentId: id, students }: Props) {
                         >
                           确认收到并放款
                         </button>
-                        <button
+                        {o.status === "frozen" && <button
                           className={
                             actionStyle + " bg-amber-100 text-amber-900"
                           }
@@ -230,14 +236,12 @@ function Wallet({ activeStudentId: id, students }: Props) {
                               )
                             )
                               action.mutate(() =>
-                                tuntunApi.timeoutRefund(o.id),
+                                tuntunApi.requestRefund(o.id),
                               );
                           }}
                         >
-                          {o.helper_id
-                            ? "超时未完成，退回积分"
-                            : "超时没接单，退回积分"}
-                        </button>
+                          超时未完成，申请退回积分
+                        </button>}
                       </>
                     )}
                     <button
@@ -251,7 +255,7 @@ function Wallet({ activeStudentId: id, students }: Props) {
                     </button>
                     {o.status === "negotiating" && (
                       <p className="w-full text-xs text-stone-500">
-                        同学接单后，就能确认收货或申请协助。
+                        {o.accept_by && <InvitationTimer due={o.accept_by} />}
                       </p>
                     )}
                   </fieldset>

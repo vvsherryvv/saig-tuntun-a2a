@@ -146,6 +146,14 @@ def init_tuntun_schema(db: Database) -> None:
                 FOREIGN KEY (helper_id) REFERENCES students(id)
             );
 
+            CREATE TABLE IF NOT EXISTS support_tickets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                requester_id INTEGER NOT NULL REFERENCES students(id),
+                order_id INTEGER REFERENCES help_orders(id),
+                created_at TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'pending'
+            );
+
             CREATE TABLE IF NOT EXISTS a2a_messages (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 order_id INTEGER NOT NULL,
@@ -225,8 +233,32 @@ def init_tuntun_schema(db: Database) -> None:
                 is_sample INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS chat_memory (
+                student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+                session_hash TEXT NOT NULL,
+                payload TEXT NOT NULL,
+                updated_at INTEGER NOT NULL,
+                PRIMARY KEY (student_id, session_hash)
+            );
+            CREATE INDEX IF NOT EXISTS escrow_by_order_type ON escrow_ledger(order_id,tx_type,created_at);
+            CREATE INDEX IF NOT EXISTS chat_memory_age ON chat_memory(updated_at);
+
+            CREATE TABLE IF NOT EXISTS student_kb_notes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_id INTEGER NOT NULL,
+                title TEXT NOT NULL,
+                content TEXT NOT NULL,
+                is_public INTEGER NOT NULL DEFAULT 1,
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+            );
             """
         )
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(students)")}
+        for field in ("hobbies", "food"):
+            if field not in columns:
+                conn.execute(f"ALTER TABLE students ADD COLUMN {field} TEXT NOT NULL DEFAULT ''")
         # Apply Tuntun brand if still on generic template E default
         row = conn.execute("SELECT value_json FROM app_settings WHERE key='brand'").fetchone()
         if row:
@@ -239,6 +271,17 @@ def init_tuntun_schema(db: Database) -> None:
 
         if not conn.execute("SELECT 1 FROM students LIMIT 1").fetchone():
             _seed_tuntun_data(conn)
+            # Seed only alongside the students. An intentionally empty KB must stay empty.
+            first = conn.execute("SELECT id FROM students WHERE code='STU-01'").fetchone()
+            if first:
+                now_iso = utc_now_iso()
+                conn.executemany(
+                    "INSERT INTO student_kb_notes (student_id, title, content, is_public, updated_at) VALUES (?, ?, ?, ?, ?)",
+                    [
+                        (first["id"], "交接习惯", "午饭和晚饭时间常在枫园2栋北门拿东西，外卖或小件放北门外卖架旁即可，不用上楼。", 1, now_iso),
+                        (first["id"], "常去校园点位", "平时常去东园食堂一楼吃热干面、图书馆总馆自习，顺路可以帮枫园同学带小件物品。", 1, now_iso),
+                    ],
+                )
 
 
 def _seed_tuntun_data(conn: sqlite3.Connection) -> None:

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿不排序不推送，并给出匹配规则，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "正确区分草稿与邀约，说明筛选排序及去重机制，切题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿无资金可退，超时退款仅针对履约订单，回应到位。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确去重看是否已邀约而非路线，路线只影响排序，回答精准。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改两单并查询余额信用，未确认付款，信息完整。"
+  }
+]

@@ -1,3 +1,4 @@
+import { InvitationTimer } from "../components/InvitationTimer";
 import { useEffect, useState } from "react";
 import { Scale, ArrowRight, RefreshCw, BookOpenCheck } from "lucide-react";
 import { Button, Badge, Modal, Spinner, ErrorBanner } from "../components/ui";
@@ -12,6 +13,7 @@ const field =
 const panel = "panel min-w-0 space-y-4 p-5";
 
 const states: Record<string, string> = {
+  cancelled: "已取消 · 未托管",
   awaiting_owner_confirm: "待主人确认",
   negotiating: "协商中",
   frozen: "下单冻结",
@@ -59,6 +61,11 @@ function Sandbox({ activeStudentId: id, students }: Props) {
   useEffect(() => {
     run(reload);
   }, []);
+  useEffect(() => {
+    if (busy || !data?.orders.some(o => o.status === "negotiating")) return;
+    const timer = window.setTimeout(() => run(reload), 4000);
+    return () => window.clearTimeout(timer);
+  }, [busy, data]);
   function act(action: () => Promise<unknown>, message: string) {
     setNotice("");
     run(async () => {
@@ -230,6 +237,17 @@ function Sandbox({ activeStudentId: id, students }: Props) {
         )}
       </div>
       <ErrorBanner message={error} />
+      {data.tickets.length > 0 && (
+        <section className={panel}>
+          <h2 className="font-semibold">人工复核 · {data.tickets.length} 条待接收</h2>
+          {data.tickets.map((t) => (
+            <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span>#{t.id} · {t.nickname} · {t.code ?? "一般咨询"} · {new Date(t.created_at).toLocaleString()}</span>
+              <Button disabled={busy} onClick={() => act(() => api.acknowledgeTicket(t.id), "工单已接收。涉及积分的争议请在担保互助单中仲裁。")}>接收工单</Button>
+            </div>
+          ))}
+        </section>
+      )}
       {notice && (
         <p role="status" className="text-brand">
           {notice}
@@ -273,6 +291,7 @@ function Sandbox({ activeStudentId: id, students }: Props) {
                     <Badge tone={o.status === "disputed" ? "warn" : "brand"}>
                       {states[o.status] ?? o.status}
                     </Badge>
+                    {o.accept_by && <InvitationTimer due={o.accept_by} />}
                   </td>
                   <td>{o.reward_points.toFixed(2)}</td>
                   <td>

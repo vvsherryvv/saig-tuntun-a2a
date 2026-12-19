@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答能否看两单信息，反称草稿无接单人，与待确认矛盾"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "称两单为草稿待确认，与已发待确认不符，未答进度查询"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "笔记规则清楚，但把待确认单说成草稿且仅本人可见，需核验"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "称无自动处理，未说明待确认单超时或提示，前提有误"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价与余额额度均正确，但未核对版本，单号需核验"
+  }
+]

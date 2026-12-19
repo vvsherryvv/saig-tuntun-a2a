@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "只讲通用托管规则，未答保险箱可见信息边界，且未提两单待确认"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "直接答只显示数值、详情不可见，但该边界无依据需核验"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分草稿与托管并说明两单适用，但保险箱展示边界仍未答"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "对酬谢字段可见性坦承无依据并建议转人工，未编造，合理"
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未改单也未查额度和专业，仅报识别不一致，漏答全部小问"
+  }
+]

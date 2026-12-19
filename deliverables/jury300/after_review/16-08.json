@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "四个名字加介绍，回应完整，语气自然贴合。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "文艺名三个、短版文案到位，简洁流畅。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分余额与额度清楚，冻结规则表述准确。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "保留共读含义且文案短，回应直接。"
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "专业正确；改单未核对版本，且未说明待确认。"
+  }
+]

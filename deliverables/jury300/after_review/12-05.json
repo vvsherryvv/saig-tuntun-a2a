@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "未确认不冻结正确，但称保险箱只显示数值缺依据，且未给查询结果"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "回应了数值与详情问题，但“只显示数值”属推断，需核验"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "三套规则区分清楚，但把未确认单归入保险箱展示规则不准确"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "区分改酬谢与保险箱展示合理，但酬谢字段是否露出仍属推断"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价34、剩余114、专业计算机科学均正确，未擅改其他字段"
+  }
+]

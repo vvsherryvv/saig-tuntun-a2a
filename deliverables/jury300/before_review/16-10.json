@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "答非所问，未答时间戳与记录顺序，反贴热干面旧日记"
+  },
+  {
+    "n": 2,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未答排列顺序和未确认状态，重复无关热干面日记"
+  },
+  {
+    "n": 3,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未写第一单8积分优势，照搬无关旧日记"
+  },
+  {
+    "n": 4,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未答时间戳排序与内容差异，重复旧日记"
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "额度专业正确，但未改第一单为19，日记仍记6分旧单"
+  }
+]

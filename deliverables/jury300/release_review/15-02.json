@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "权重与酬谢不计分均准确，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "解释酬谢不入总分及路线成本折算，切题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明同一框架下可行性与酬谢体现，准确。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "列出空闲时段与信用指标及排除条件，完整。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价、查询信用93.8及权重不变均正确。"
+  }
+]

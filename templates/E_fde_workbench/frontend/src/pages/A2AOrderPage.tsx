@@ -1,3 +1,4 @@
+import { InvitationTimer } from "../components/InvitationTimer";
 import { useEffect, useRef, useState } from "react";
 import {
   BellRing,
@@ -30,10 +31,11 @@ const panel = "panel min-w-0 space-y-4 p-5";
 
 const presets = [
   "帮我从东园食堂一楼带一份热干面加卤蛋到枫园2栋北门，12:30前，给6积分",
-  "帮我从南门菜鸟驿站拿个快递到枫园5栋大厅，18:00前，8积分",
+  "帮我从南门菜鸟驿站拿我的快递到枫园5栋大厅，18:00前，8积分",
   "去图书馆咖啡角带一杯冰美式到桂园2栋楼下，半小时内，7积分",
 ];
 const statuses: Record<HelpOrder["status"], string> = {
+  cancelled: "已取消 · 未托管",
   awaiting_owner_confirm: "待主人确认",
   negotiating: "协商中",
   frozen: "配送中 · 待收货",
@@ -118,6 +120,13 @@ function Workspace({ activeStudentId: id, students }: Props) {
     orders.find((o) => o.requester?.id === id) ??
     orders[0];
 
+  useEffect(() => {
+    if (busy || !orders.some(o => o.status === "negotiating")) return;
+    const timer = window.setTimeout(() => {
+      run(async () => setOrders(await api.listOrders()));
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [orders, busy]);
   const refresh = () => run(async () => setOrders(await api.listOrders()));
   useEffect(() => {
     refresh();
@@ -374,7 +383,7 @@ function Workspace({ activeStudentId: id, students }: Props) {
             className="flex shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 aria-pressed:border-[var(--brand)] aria-pressed:bg-[var(--brand-soft)]"
           >
             <span className="font-mono text-xs">{o.code}</span>
-            <Badge tone={order === o ? "brand" : "neutral"}>{statuses[o.status]}</Badge>
+            <Badge tone={order === o ? "brand" : "neutral"}>{o.pickup_issue ? "不可托管" : statuses[o.status]}</Badge>
             <span className="font-medium">{o.reward_points} 分</span>
           </button>
         ))}
@@ -487,6 +496,8 @@ function Workspace({ activeStudentId: id, students }: Props) {
                 </article>
               );
             })}
+            {order.accept_by && <InvitationTimer due={order.accept_by} />}
+            {order.status === "expired_refunded" && <p>{order.resolution_note}</p>}
             {order.status === "negotiating" && (
               <Button disabled={busy} variant="secondary" onClick={() => change(() => api.nextRound(order.id))}>
                 本轮无人接单 → 扩大第 {order.current_round + 1} 轮
@@ -568,7 +579,7 @@ function ChatBubble({ msg: m, order }: { msg: A2AMessage; order: HelpOrder }) {
           <span className="font-mono text-[10px] opacity-75">{m.msg_type}</span>
           {m.human_gate_required && (
             <Badge tone={m.human_decision === "approved" ? "ok" : "warn"}>
-              {m.human_decision === "approved" ? "主人已确认" : "待主人确认"}
+              {m.human_decision === "approved" ? "主人已确认" : m.human_decision==="rejected" ? "已取消" : "待主人确认"}
             </Badge>
           )}
           <span className="opacity-65">{timeStr}</span>
@@ -796,7 +807,8 @@ function Task({
       ))}
       <b className="text-brand">{o.reward_points} 虚拟积分</b>
       {o.helper && <p>接单骑手 · {o.helper.nickname}（{o.helper.agent_name}）</p>}
-      {o.status === "awaiting_owner_confirm" && (
+      {o.pickup_issue && <p className="text-sm text-amber-800">{o.pickup_issue}</p>}
+      {o.status === "awaiting_owner_confirm" && !o.pickup_issue && (
         <div className="space-y-3 rounded-xl bg-brand-soft p-4">
           <h3 className="flex items-center gap-2 font-semibold text-brand">
             <ShieldCheck size={16} />
@@ -812,7 +824,7 @@ function Task({
               {label}
             </label>
           ))}
-          <Button disabled={!checks.every(Boolean)} onClick={() => change(() => api.confirmOrder(o.id))}>
+          <Button disabled={!checks.every(Boolean)} onClick={() => change(() => api.confirmOrder(o))}>
             主人确认并派单给附近3只豚豚
           </Button>
         </div>
@@ -833,47 +845,29 @@ function Task({
           确认收货并放款
         </Button>
       )}
-      {o.status === "released" && !o.reviews.length && (
-        <form
-          className="space-y-3"
-          onSubmit={(e) => {
+      {o.status === "released" && (["requester", "helper"] as const).map((role) => {
+        if (o.reviews.some((r) => r.reviewer_id === o[role]?.id)) return null;
+        const label = role === "requester" ? "发起方评价" : "接单方评价";
+        return (
+          <form key={role} className="space-y-3" onSubmit={(e) => {
             e.preventDefault();
             const data = new FormData(e.currentTarget);
-            change(() =>
-              api.reviewOrder(o.id, {
-                requester_rating: Number(data.get("requester")),
-                helper_rating: Number(data.get("helper")),
-                requester_comment: String(data.get("requester_comment")),
-                helper_comment: String(data.get("helper_comment")),
-              }),
-            );
-          }}
-        >
-          {["requester", "helper"].map((role, i) => (
-            <div key={role}>
-              <label>
-                {i ? "接单方评价" : "发起方评价"}
-                <select className={field} name={role}>
-                  {[5, 4, 3, 2, 1].map((n) => (
-                    <option value={n} key={n}>
-                      {n} 星
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <input
-                className={field}
-                name={role + "_comment"}
-                required
-                maxLength={300}
-                aria-label={i ? "接单方评语" : "发起方评语"}
-                placeholder="填写评语"
-              />
-            </div>
-          ))}
-          <Button>提交互评</Button>
-        </form>
-      )}
+            change(() => api.reviewOrder(o.id, {
+              [role + "_rating"]: Number(data.get("rating")),
+              [role + "_comment"]: String(data.get("comment") ?? ""),
+            }));
+          }}>
+            <label>{label}
+              <select className={field} name="rating" required defaultValue="">
+                <option value="" disabled>请选择星级</option>
+                {[1, 2, 3, 4, 5].map((n) => <option value={n} key={n}>{n} 星</option>)}
+              </select>
+            </label>
+            <input className={field} name="comment" maxLength={300} aria-label={label + "内容"} placeholder="填写评语（可选）" />
+            <Button>提交{label}</Button>
+          </form>
+        );
+      })}
       {o.reviews.map((r) => (
         <p key={r.id}>
           {r.reviewer_id === o.requester?.id ? "发起方" : "接单方"} · {r.rating} 星 · {r.comment}

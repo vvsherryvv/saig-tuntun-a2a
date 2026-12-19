@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "隐私规则准确，但未具体答蛋糕取送需透露哪些信息，偏泛"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "区分必需与可不展开信息，切题；后半重复名片规则略冗余"
+  },
+  {
+    "n": 3,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "以未公开拒答，未说明匹配机制，属不当拒答"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "给出公开地标与时限写法，兼顾隐私，回应完整"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改酬谢为20并查余额信用，数据准确；未提版本核对略欠"
+  }
+]

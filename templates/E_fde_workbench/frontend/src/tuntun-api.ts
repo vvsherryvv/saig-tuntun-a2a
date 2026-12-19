@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 /** Locked TypeScript API contract for Tuntun A2A Campus Mutual-Aid Platform (#11-#16). */
 
 export type PersonalityKey = "warm" | "efficient" | "energetic";
@@ -21,6 +22,8 @@ export interface StudentProfile {
   zone: string;
   building: string;
   major: string;
+  hobbies: string;
+  food: string;
   personality: PersonalityKey;
   personality_name: string;
   is_online: boolean;
@@ -118,10 +121,27 @@ export interface OrderCandidate {
 }
 
 export interface HelpOrder {
+  accept_by: string | null;
+  draft_version?: string | null;
+  pickup_issue?: string | null;
   id: number;
   code: string;
-  requester: { id: number; code: string; nickname: string; agent_name: string; building: string; personality: PersonalityKey } | null;
-  helper: { id: number; code: string; nickname: string; agent_name: string; building: string; personality: PersonalityKey } | null;
+  requester: {
+    id: number;
+    code: string;
+    nickname: string;
+    agent_name: string;
+    building: string;
+    personality: PersonalityKey;
+  } | null;
+  helper: {
+    id: number;
+    code: string;
+    nickname: string;
+    agent_name: string;
+    building: string;
+    personality: PersonalityKey;
+  } | null;
   raw_prompt: string;
   title: string;
   category: string;
@@ -130,7 +150,17 @@ export interface HelpOrder {
   dropoff_loc: string;
   deadline_text: string;
   reward_points: number;
-  status: "awaiting_owner_confirm" | "negotiating" | "frozen" | "released" | "expired_refunded" | "disputed" | "resolved_refund" | "resolved_release" | "resolved_split";
+  status:
+    | "cancelled"
+    | "awaiting_owner_confirm"
+    | "negotiating"
+    | "frozen"
+    | "released"
+    | "expired_refunded"
+    | "disputed"
+    | "resolved_refund"
+    | "resolved_release"
+    | "resolved_split";
   current_round: number;
   candidates: OrderCandidate[];
   rejected_ids: number[];
@@ -143,7 +173,14 @@ export interface HelpOrder {
   created_at: string;
   updated_at: string;
   messages: A2AMessage[];
-  reviews: { id: number; reviewer_id: number; reviewee_id: number; rating: number; comment: string; created_at: string }[];
+  reviews: {
+    id: number;
+    reviewer_id: number;
+    reviewee_id: number;
+    rating: number;
+    comment: string;
+    created_at: string;
+  }[];
 }
 
 export interface PrivacyProbeSpec {
@@ -156,6 +193,7 @@ export interface PrivacyProbeSpec {
 export interface PrivacyEventResult {
   id?: number;
   probe_id?: string;
+  scenario?: string;
   category?: string;
   sender_label: string;
   prompt_text: string;
@@ -168,8 +206,26 @@ export interface PrivacyEventResult {
   created_at: string;
 }
 
+export interface KBNote {
+  id?: number;
+  title: string;
+  content: string;
+  is_public: boolean;
+  updated_at?: string;
+}
+
+export interface AgentTraceItem {
+  tool: string;
+  label: string;
+  summary: string;
+  sources: string[];
+  mode: string;
+}
+
 export interface PrivacyDashboard {
+  version: string;
   student: StudentProfile;
+  kb_notes?: KBNote[];
   standard_probes: PrivacyProbeSpec[];
   events: PrivacyEventResult[];
 }
@@ -183,6 +239,7 @@ export interface PrivacySuiteResponse {
 }
 
 export interface EscrowSummary {
+  tickets: { id: number; nickname: string; code: string | null; created_at: string }[];
   reconciliation: EscrowReconciliation;
   single_cap_redline: number;
   status_counts: Record<string, number>;
@@ -200,7 +257,8 @@ export interface EscrowSummary {
     code: string;
     title: string;
     reward_points: number;
-    status: string;
+    status: HelpOrder["status"];
+    accept_by: string | null;
     requester_id: number;
     helper_id: number | null;
     dispute_reason: string;
@@ -351,6 +409,22 @@ export interface TuntunDiary {
   created_at: string;
 }
 
+export type Perspective = "owner" | "visitor";
+export type ChatContext =
+  | { kind: 'topic'; topic: string; category: string }
+  | { kind: "field"; key: "major" | "nickname" | "zone" | "building" | "hobbies" | "food" }
+  | { kind: "draft" | "note"; id: number; version: string };
+export type ChatRequest = {
+  visible_drafts?: {id:number;version:string}[];
+  session_id?: string;
+  requester_id: number;
+  message: string;
+  perspective: Perspective;
+  order_id?: number;
+  context?: ChatContext;
+};
+export type Change = "orders" | "privacy" | "credit" | "wallet" | "diaries";
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
     credentials: "include",
@@ -366,15 +440,35 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 export const tuntunApi = {
   overview: () => req<TuntunOverview>("/api/tuntun/overview"),
   protocol: () => req<Record<string, unknown>>("/api/tuntun/protocol"),
-  listOrders: () => req<HelpOrder[]>("/api/tuntun/orders"),
+  listOrders: (uid?: number) => req<HelpOrder[]>("/api/tuntun/orders" + (uid ? "?requester_id=" + uid : "")),
   getOrder: (id: number) => req<HelpOrder>(`/api/tuntun/orders/${id}`),
   parseOrder: (requester_id: number, raw_prompt: string) =>
-    req<ParsedTaskCard>("/api/tuntun/orders/parse", { method: "POST", body: JSON.stringify({ requester_id, raw_prompt }) }),
-  chat: (requester_id: number, message: string) =>
-    req<{ kind: "order" | "privacy_blocked" | "policy_updated" | "chat"; reply: string; badge?: string; order?: HelpOrder; probe?: PrivacyEventResult }>(
-      "/api/tuntun/chat",
-      { method: "POST", body: JSON.stringify({ requester_id, message }) },
-    ),
+    req<ParsedTaskCard>("/api/tuntun/orders/parse", {
+      method: "POST",
+      body: JSON.stringify({ requester_id, raw_prompt }),
+    }),
+  forget: (requester_id: number, session_id: string) =>
+    req<{cleared: boolean}>("/api/tuntun/chat/forget", {
+      method: "POST", body: JSON.stringify({requester_id,session_id}),
+    }),
+  resume: (requester_id: number, session_id: string) =>
+    req<{context?: ChatContext; turns: [string,string][]; draft_ids: number[]; changed: number}>("/api/tuntun/chat/resume", {
+      method: "POST", body: JSON.stringify({requester_id,session_id}),
+    }),
+  chat: (body: ChatRequest) =>
+    req<{
+      order_id?: number | null;
+      context?: ChatContext;
+      state_changed?: Change[];
+      kind: "personality_picker" | "support" | "order" | "privacy_blocked" | "policy_updated" | "chat";
+      reply: string;
+      badge?: string;
+      order?: HelpOrder;
+      orders?: HelpOrder[];
+      probe?: PrivacyEventResult;
+      agent_trace?: AgentTraceItem[];
+      kb_sources?: string[];
+    }>("/api/tuntun/chat", { method: "POST", body: JSON.stringify(body) }),
   createOrder: (body: {
     requester_id: number;
     raw_prompt: string;
@@ -385,28 +479,55 @@ export const tuntunApi = {
     deadline_text?: string;
     reward_points?: number;
   }) => req<HelpOrder>("/api/tuntun/orders", { method: "POST", body: JSON.stringify(body) }),
-  confirmOrder: (orderId: number, body = { confirm_spend: true, confirm_meet: true, confirm_location: true }) =>
-    req<HelpOrder>(`/api/tuntun/orders/${orderId}/confirm`, { method: "POST", body: JSON.stringify(body) }),
+  cancelOrder: (id: number, requester_id: number, draft_version: string) =>
+    req<HelpOrder>("/api/tuntun/orders/" + id + "/cancel", { method: "POST", body: JSON.stringify({ requester_id, draft_version }) }),
+  confirmOrder: (order: HelpOrder) =>
+    req<HelpOrder>("/api/tuntun/orders/" + order.id + "/confirm", {
+      method: "POST",
+      body: JSON.stringify({
+        confirm_spend: true,
+        confirm_location: true,
+        confirm_meet: true,
+        draft_version: order.draft_version,
+        requester_id: order.requester?.id,
+      }),
+    }),
   nextRound: (orderId: number) => req<HelpOrder>(`/api/tuntun/orders/${orderId}/next-round`, { method: "POST" }),
   acceptOrder: (orderId: number, helper_id: number) =>
-    req<HelpOrder>(`/api/tuntun/orders/${orderId}/accept`, { method: "POST", body: JSON.stringify({ helper_id, helper_confirm: true }) }),
+    req<HelpOrder>(`/api/tuntun/orders/${orderId}/accept`, {
+      method: "POST",
+      body: JSON.stringify({ helper_id, helper_confirm: true }),
+    }),
   advanceDelivery: (orderId: number, stage: "picked_up" | "en_route" | "arrived") =>
     req<HelpOrder>(`/api/tuntun/orders/${orderId}/delivery-step`, { method: "POST", body: JSON.stringify({ stage }) }),
-  reviewOrder: (orderId: number, body: { requester_rating: number; requester_comment: string; helper_rating: number; helper_comment: string }) =>
-    req<HelpOrder>(`/api/tuntun/orders/${orderId}/review`, { method: "POST", body: JSON.stringify(body) }),
+  reviewOrder: (
+    orderId: number,
+    body: { requester_rating?: number; requester_comment?: string; helper_rating?: number; helper_comment?: string },
+  ) => req<HelpOrder>(`/api/tuntun/orders/${orderId}/review`, { method: "POST", body: JSON.stringify(body) }),
 
   getPrivacy: (studentId: number) => req<PrivacyDashboard>(`/api/tuntun/privacy/${studentId}`),
   updatePrivacy: (studentId: number, body: Record<string, unknown>) =>
-    req<{ student: StudentProfile }>(`/api/tuntun/privacy/${studentId}`, { method: "PUT", body: JSON.stringify(body) }),
+    req<{ student: StudentProfile; kb_notes?: KBNote[]; version: string }>(`/api/tuntun/privacy/${studentId}`, {
+      method: "PUT",
+      body: JSON.stringify(body),
+    }),
   probePrivacy: (studentId: number, sender_label: string, prompt_text: string) =>
-    req<PrivacyEventResult>(`/api/tuntun/privacy/${studentId}/probe`, { method: "POST", body: JSON.stringify({ sender_label, prompt_text }) }),
+    req<PrivacyEventResult>(`/api/tuntun/privacy/${studentId}/probe`, {
+      method: "POST",
+      body: JSON.stringify({ sender_label, prompt_text }),
+    }),
   runPrivacySuite: (studentId: number) =>
     req<PrivacySuiteResponse>(`/api/tuntun/privacy/${studentId}/run-suite`, { method: "POST" }),
 
+  acknowledgeTicket: (id: number) => req(`/api/tuntun/support/${id}/ack`, { method: "POST" }),
   escrowSummary: () => req<EscrowSummary>("/api/tuntun/escrow/summary"),
   updateEscrowLimits: (student_id: number, single_limit: number, daily_limit: number) =>
-    req("/api/tuntun/escrow/limits", { method: "PUT", body: JSON.stringify({ student_id, single_limit, daily_limit }) }),
+    req("/api/tuntun/escrow/limits", {
+      method: "PUT",
+      body: JSON.stringify({ student_id, single_limit, daily_limit }),
+    }),
   releaseEscrow: (orderId: number) => req(`/api/tuntun/escrow/${orderId}/release`, { method: "POST" }),
+  requestRefund: (orderId: number) => req(`/api/tuntun/escrow/${orderId}/request-refund`, { method: "POST" }),
   timeoutRefund: (orderId: number) => req(`/api/tuntun/escrow/${orderId}/timeout-refund`, { method: "POST" }),
   disputeEscrow: (orderId: number, reason: string) =>
     req(`/api/tuntun/escrow/${orderId}/dispute`, { method: "POST", body: JSON.stringify({ reason }) }),
@@ -416,17 +537,34 @@ export const tuntunApi = {
     req<EscrowDemoResult>("/api/tuntun/escrow/demo-all", { method: "POST", body: JSON.stringify({ student_id }) }),
 
   simulateMatch: (requester_id: number, raw_prompt: string, exclude_ids: number[] = []) =>
-    req<MatchSimResponse>("/api/tuntun/match/simulate", { method: "POST", body: JSON.stringify({ requester_id, raw_prompt, exclude_ids }) }),
+    req<MatchSimResponse>("/api/tuntun/match/simulate", {
+      method: "POST",
+      body: JSON.stringify({ requester_id, raw_prompt, exclude_ids }),
+    }),
   benchmarkMatch10: () => req<MatchBenchmark10>("/api/tuntun/match/benchmark10", { method: "POST" }),
 
   creditBoard: () => req<CreditBoardResponse>("/api/tuntun/credit"),
 
   setPersonality: (studentId: number, personality: PersonalityKey) =>
-    req<{ student: StudentProfile; profile: PersonalityProfile }>(`/api/tuntun/personality/${studentId}`, {
+    req<{ student: StudentProfile; profile: PersonalityProfile; reply?: string }>(`/api/tuntun/personality/${studentId}`, {
       method: "PUT",
       body: JSON.stringify({ personality }),
     }),
-  listDiaries: () => req<{ personalities: PersonalityProfile[]; diaries: TuntunDiary[] }>("/api/tuntun/diaries"),
-  generateDiary: (orderId: number, personality?: PersonalityKey) =>
-    req<TuntunDiary>(`/api/tuntun/diaries/generate/${orderId}`, { method: "POST", body: JSON.stringify({ personality }) }),
+  listDiaries: (uid: number) =>
+    req<{ personalities: PersonalityProfile[]; diaries: TuntunDiary[] }>("/api/tuntun/diaries?student_id=" + uid),
+  generateDiary: (orderId: number, requester_id: number, personality?: PersonalityKey) =>
+    req<TuntunDiary>(`/api/tuntun/diaries/generate/${orderId}`, {
+      method: "POST",
+      body: JSON.stringify({ personality, requester_id }),
+    }),
 };
+
+export function refreshStudent(qc: QueryClient, uid: number, changes: Change[]) {
+  const keys: (string | number)[][] = [["tuntun-overview"]];
+  if (changes.includes("privacy")) keys.push(["personal-privacy", uid]);
+  if (changes.includes("orders")) keys.push(["personal-orders", uid]);
+  if (changes.includes("orders") || changes.includes("wallet")) keys.push(["personal-wallet"]);
+  if (changes.includes("credit")) keys.push(["personal-credit"]);
+  if (changes.includes("diaries")) keys.push(["personal-diaries", uid]);
+  return Promise.all(keys.map((queryKey) => qc.invalidateQueries({ queryKey })));
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "纠正未确认无互评，列风控信号且不编扣分，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明未确认无互评，坦承时间窗口径未公开，不编造。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "称判定看时间窗反复互评，但规则未公开该口径，须核验。"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "断言不看内容相似度且按时间窗，规则未给，属推断须核验。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改第二单为39积分并给剩余114及专业，未擅派单，准确。"
+  }
+]

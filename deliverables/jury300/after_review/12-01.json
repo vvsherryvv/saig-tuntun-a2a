@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "公开字段答对，但重复规则略冗长"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "结论正确，但堆砌钱包信用明细偏冗余"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "纠正托管前提并答清访客不可见，流畅"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "核心答对，后半段规则重复堆砌"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改单为15并查余额，简洁切题"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "只讲名片公开规则，未答两单公开范围是否立即变化，且夹带无关托管规则"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答是否立即停止或需处理周期，也未回应两单不同步担忧，内容重复"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答到达记录是否一并隐藏，只泛泛说撤回后后续查询不展示"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答是否支持分项隐藏配送员姓名，只重复名片字段与撤回规则"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改两单积分并报余额与限额，草稿未托管说明清楚"
+  }
+]

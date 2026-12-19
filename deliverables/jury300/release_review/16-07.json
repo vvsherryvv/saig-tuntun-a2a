@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明状态与积分分句避免错配，表达流畅贴合。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "合并条件与边界清晰，举例恰当，回应完整。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分主人操作与访客询问权限，解释“你”的歧义到位。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "先事实后动作、用未完成态动词，原理清楚且贴合场景。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价与查信用分分开说明，草稿未冻结及信用数据准确。"
+  }
+]

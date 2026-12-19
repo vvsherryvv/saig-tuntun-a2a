@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "确认两单未确认、协商与本人确认正确，但未答一般先问哪些细节"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "只泛称卡在协商，未具体说明奶茶单易卡环节，略空泛"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "名字有创意，口语改写保留两单信息，回应完整"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "起点变化与联动合理，但南苑到图书馆更远属臆断需核验"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改39分并查额度专业均正确，草稿不占额度说明到位"
+  }
+]

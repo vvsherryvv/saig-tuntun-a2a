@@ -125,6 +125,8 @@ class LLMClient:
             url = base_url.strip().rstrip("/")
             if not url.startswith(("http://", "https://")):
                 raise ValueError("base_url 必须以 http:// 或 https:// 开头")
+            if self.config.base_url != url:
+                self.config.api_key = ""  # Never forward existing credentials to another endpoint.
             self.config.base_url = url
         if api_key is not None and api_key.strip():
             self.config.api_key = api_key.strip()
@@ -141,14 +143,16 @@ class LLMClient:
 
     def chat(
         self,
-        messages: list[dict[str, str]],
+        messages: list[dict[str, Any]],
         *,
         temperature: float = 0.2,
         json_mode: bool = False,
         max_tokens: int = 1200,
+        tools: list[dict[str, Any]] | None = None,
+        tool_choice: Any = None,
     ) -> dict[str, Any]:
         if not self.config.configured:
-            return {"ok": False, "mode": "offline", "content": "", "error": "未配置模型 API Key，已切为本地模式"}
+            return {"ok": False, "mode": "offline", "content": "", "tool_calls": [], "error": "未配置模型 API Key，已切为本地模式"}
         self.usage.check_budget(self.config)
         endpoint = f"{self.config.base_url}/chat/completions"
         payload: dict[str, Any] = {
@@ -157,8 +161,14 @@ class LLMClient:
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
+        if self.config.base_url.rstrip("/") in {"https://api.deepseek.com", "https://api.deepseek.com/v1"}:
+            payload["thinking"] = {"type": "disabled"}
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if tools:
+            payload["tools"] = tools
+            if tool_choice is not None:
+                payload["tool_choice"] = tool_choice
         headers = {
             "Authorization": f"Bearer {self.config.api_key}",
             "Content-Type": "application/json",
@@ -170,16 +180,19 @@ class LLMClient:
                 resp.raise_for_status()
                 data = resp.json()
         except Exception as exc:
-            return {"ok": False, "mode": "error", "content": "", "error": str(exc)}
+            return {"ok": False, "mode": "error", "content": "", "tool_calls": [], "error": str(exc)}
         latency_ms = int((time.perf_counter() - started) * 1000)
         usage = data.get("usage") or {}
         self.usage.record(usage, latency_ms)
         choices = data.get("choices") or []
-        content = ((choices[0].get("message") or {}).get("content") or "") if choices else ""
+        message = (choices[0].get("message") or {}) if choices else {}
+        content = message.get("content") or ""
         return {
             "ok": True,
             "mode": "llm",
             "content": content.strip(),
+            "tool_calls": message.get("tool_calls") or [],
+            "message": message,
             "usage": usage,
             "latency_ms": latency_ms,
         }

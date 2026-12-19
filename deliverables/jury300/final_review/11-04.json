@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "隐私范围与平台保护说明准确，回应完整流畅。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分未确认与邀约后可见信息，准确切题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "匹配规则正确，但堆砌预览与公开字段等冗余内容。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "公共区域与时段约定建议具体，贴合隐私顾虑。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "改价与余额信用均正确，但信用公式等解释偏冗长。"
+  }
+]

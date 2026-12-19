@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "误称两单为草稿，实为待确认；未答空闲与距离取舍"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "仍误称草稿；给了选单原则但未具体比较两单"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "冻结不可复用、草稿不冻结正确，隐私关联解释到位"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "未确认不产生关联正确，隐私取舍回应完整"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价与余额信用查询准确，隐私说明清楚，略冗长"
+  }
+]

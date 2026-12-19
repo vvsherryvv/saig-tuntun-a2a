@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿未确认、无冻结无接单人，并回应可看信息。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确指出两单均停在发单人未确认，未冻结未邀约。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "清楚区分草稿仅本人可见与访客公开范围，回应权限问题。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿不自动派单、无超时处理，也无额外提醒。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第一单为11积分并报余额额度，信息完整。"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "顺路判断合理，提醒看位置时间，语气自然，回应到位。"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答绕不绕，只给预览且仅1人，与第二单奶茶无关。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "预览与日记均给出，回应是否更乱，内容完整流畅。"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "未答蛋糕先放哪边，只泛泛说阴凉处，漏关键点。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改酬谢为14并查余额，额度说明准确，待确认表述清楚。"
+  }
+]

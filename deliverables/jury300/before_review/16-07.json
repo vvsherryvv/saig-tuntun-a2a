@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "分句理由清晰，状态与积分区分准确，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "合并条件与边界明确，同单可合跨单不合，切题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "主人操作与访客询问区分清楚，解释“你”的局限到位。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "顺序与动词原理具体，避免完成态暗示，回应充分。"
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "改单与查信用均给出，但未解释为何必须分开措辞。"
+  }
+]

@@ -10,7 +10,7 @@ import {
 
 type Props = { activeStudentId: number; students: StudentProfile[] };
 const examples = [
-  ["取快递", "下午五点前帮我从菜鸟驿站取个小快递送到梅园一栋，给 5 积分。"],
+  ["取快递", "下午五点前帮我从菜鸟驿站取我自己的小快递送到梅园一栋，给 5 积分。"],
   ["带晚饭", "今晚六点帮我从桂园食堂带一份炒饭到图书馆，8 积分。"],
   ["打印资料", "明早八点前帮我从打印店取两份讲义送到教一楼，给 4 积分。"],
 ];
@@ -41,6 +41,7 @@ export default function MatchingPage(props: Props) {
 function Simulator({ activeStudentId, students }: Props) {
   const [prompt, setPrompt] = useState(examples[0][1]);
   const [rounds, setRounds] = useState<MatchSimResponse[]>([]);
+  const [demoPhase, setDemoPhase] = useState<"" | "round1_declined" | "round2_accepted">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const parsed = rounds[0]?.parsed;
@@ -48,10 +49,12 @@ function Simulator({ activeStudentId, students }: Props) {
   function edit(value: string) {
     setPrompt(value);
     setRounds([]);
+    setDemoPhase("");
     setError("");
   }
   async function run(history: MatchSimResponse[]) {
     setBusy(true);
+    setDemoPhase("");
     setError("");
     try {
       const excluded = history.flatMap((r) =>
@@ -73,6 +76,34 @@ function Simulator({ activeStudentId, students }: Props) {
       ]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "匹配失败，请重试");
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function runNoAcceptDemo() {
+    if (!prompt.trim() || !activeStudentId) return;
+    setBusy(true);
+    setRounds([]);
+    setDemoPhase("");
+    setError("");
+    try {
+      const r1Raw = await tuntunApi.simulateMatch(activeStudentId, prompt.trim(), []);
+      const r1 = { ...r1Raw, candidates: r1Raw.candidates.slice(0, 3) };
+      setRounds([r1]);
+      setDemoPhase("round1_declined");
+      await new Promise((resolve) => setTimeout(resolve, 750));
+      const excluded = r1.candidates.map((c) => c.student_id);
+      const r2Raw = await tuntunApi.simulateMatch(activeStudentId, prompt.trim(), excluded);
+      const r2 = {
+        ...r2Raw,
+        candidates: r2Raw.candidates
+          .filter((c) => !excluded.includes(c.student_id))
+          .slice(0, 3),
+      };
+      setRounds([r1, r2]);
+      setDemoPhase("round2_accepted");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "扩圈沙盒演示失败，请重试");
     } finally {
       setBusy(false);
     }
@@ -108,14 +139,35 @@ function Simulator({ activeStudentId, students }: Props) {
             {name}
           </Button>
         ))}
-        <Button
-          className="ml-auto"
-          disabled={busy || !prompt.trim() || !activeStudentId}
-          onClick={() => run([])}
-        >
-          匹配第 1 轮 Top-3 豚豚
-        </Button>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <Button
+            variant="secondary"
+            disabled={busy || !prompt.trim() || !activeStudentId}
+            onClick={runNoAcceptDemo}
+          >
+            沙盒演示：第 1 轮没人接 → 自动扩圈
+          </Button>
+          <Button
+            disabled={busy || !prompt.trim() || !activeStudentId}
+            onClick={() => run([])}
+          >
+            匹配第 1 轮 Top-3 豚豚
+          </Button>
+        </div>
       </div>
+      {demoPhase === "round1_declined" && (
+        <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+          第 1 轮派发的 {rounds[0]?.candidates.length ?? 0} 位同学均暂忙未接单，正在自动排除第 1 轮候选人并扩大至第 2 轮…
+        </div>
+      )}
+      {demoPhase === "round2_accepted" && rounds.length >= 2 && (
+        <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+          扩圈沙盒完成：第 1 轮 {rounds[0].candidates.length} 人全部未接单 → 自动排除已问过的 {rounds[0].candidates.length} 人 → 扩大至第 2 轮派发 {rounds[1].candidates.length} 人（仍 ≤3 人）
+          {rounds[1].candidates[0]
+            ? ` → 由第 2 轮 #1「${rounds[1].candidates[0].agent_name}（${rounds[1].candidates[0].nickname}）」确认接单 ✓`
+            : "。"}
+        </div>
+      )}
       {parsed && (
         <div className="flex flex-wrap gap-3 rounded-lg bg-gray-50 p-3">
           <Badge tone="brand">{parsed.category}</Badge>
@@ -131,27 +183,46 @@ function Simulator({ activeStudentId, students }: Props) {
       )}
       {rounds.map((r, i) => (
         <div key={i} className="space-y-3 border-t border-gray-200 pt-4">
-          <h3 className="font-semibold">
-            第 {i + 1} 轮 · {r.candidates.length} 人{" "}
-            {i < rounds.length - 1 && <Badge>未接单</Badge>}
+          <h3 className="flex flex-wrap items-center gap-2 font-semibold">
+            <span>
+              第 {i + 1} 轮 · {r.candidates.length} 人（严控 ≤3 人）
+            </span>
+            {(i < rounds.length - 1 || (i === 0 && demoPhase === "round1_declined")) && (
+              <Badge tone="danger">本轮无人接单 · 已排除</Badge>
+            )}
+            {i === 1 && demoPhase === "round2_accepted" && r.candidates[0] && (
+              <Badge tone="ok">扩圈模拟 · 找到候选</Badge>
+            )}
           </h3>
           {!r.candidates.length && (
             <p>暂无更多符合条件的豚豚，请调整求助内容。</p>
           )}
           <div className="grid gap-3 xl:grid-cols-3">
-            {r.candidates.map((c, j) => (
-              <article className="panel space-y-3 p-4" key={c.student_id}>
-                <div className="flex items-center justify-between">
+            {r.candidates.map((c, j) => {
+              const roundDeclined = i < rounds.length - 1 || (i === 0 && demoPhase === "round1_declined");
+              const acceptedHere = i === 1 && j === 0 && demoPhase === "round2_accepted";
+              return (
+              <article
+                className={`panel space-y-3 p-4 ${roundDeclined ? "opacity-75" : acceptedHere ? "ring-2 ring-emerald-500" : ""}`}
+                key={c.student_id}
+              >
+                <div className="flex items-center justify-between gap-2">
                   <strong>
                     #{j + 1}　{c.agent_name}
                   </strong>
-                  <span className="text-brand">
-                    匹配分 <b className="text-xl">{c.score}</b>
-                  </span>
+                  {roundDeclined ? (
+                    <Badge tone="neutral">暂忙未接</Badge>
+                  ) : acceptedHere ? (
+                    <Badge tone="ok">接单成功 ✓</Badge>
+                  ) : (
+                    <span className="text-brand">
+                      匹配分 <b className="text-xl">{c.score}</b>
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-[#667085]">
                   {c.nickname} · {c.building} · {c.distance_m} m · 信用{" "}
-                  {c.credit_score}
+                  {c.credit_score} · 匹配分 {c.score}
                 </p>
                 {factors.map(([key, label]) => (
                   <div
@@ -173,7 +244,8 @@ function Simulator({ activeStudentId, students }: Props) {
                   {c.reason}
                 </p>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       ))}
@@ -218,9 +290,9 @@ function Benchmark() {
       {result && (
         <>
           <div className="flex flex-wrap items-center gap-4 rounded-lg bg-brand-soft p-4">
-            平均接单轮数{" "}
+            成功样本平均轮数{" "}
             <strong className="text-xl text-brand">
-              {result.avg_rounds_to_accept.toFixed(2)} 轮
+              {result.avg_rounds_to_accept ? result.avg_rounds_to_accept.toFixed(2) + " 轮" : "无接单"}
             </strong>
             （标准 ≤3 轮）<span>每轮人数上限检查</span>
             <Badge tone={result.all_rounds_within_3_agents ? "ok" : "danger"}>

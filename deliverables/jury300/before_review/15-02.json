@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "权重正确，但未答酬谢与距离占比，且堆砌无关预览"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "只复述权重和预览，未解释酬谢差异与路线成本"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未回应咨询与委托同框架及两单权重体现，答非所问"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "信用指标与公式正确，但未答时间指标且重复预览"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "改单与信用查询正确，但漏答权重是否变化"
+  }
+]

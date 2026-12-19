@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "草稿不冻结、预览规则与排序均准确，回应完整流畅"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明草稿可查看修改位置与酬谢，未确认不冻结，准确切题"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "公开字段取决于设置需核验，但设定称名片公开昵称园区楼栋专业，表述略含糊"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "指出假设不成立并说明两单预览无差异，准确切题"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第二单为40积分并查询专业，简洁准确"
+  }
+]

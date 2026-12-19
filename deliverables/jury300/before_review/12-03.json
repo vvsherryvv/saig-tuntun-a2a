@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "答信用分而非黑名单原因，未提访客黑名单；数据正确但偏题"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答滚动1小时限频及主人不受限，只复述风险检查与确认规则"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 0,
+    "relevance": 0,
+    "note": "答非所问，堆砌匹配预览与风险检查，未回应昵称是否影响判定"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答超时取消是否影响信用，只讲托管退款规则，未点明草稿不扣分"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "倒序改单正确，两单积分与专业均准确，简洁流畅"
+  }
+]

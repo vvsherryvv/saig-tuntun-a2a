@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "草稿不冻结、预览规则与排序均准确，回应完整流畅"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "确认草稿可见取送与酬谢，冻结取最小额度准确"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "公开字段准确，但先泛说再逐条重复，略冗余"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分假设派单与草稿预览，逻辑清晰准确"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "仅改第二单酬谢为40并查专业，简洁准确"
+  }
+]

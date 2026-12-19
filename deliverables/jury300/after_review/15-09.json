@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "只给权重和预览，未答两单推荐顺序及是否重复推荐"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "重复预览，未说明两单如何分配及防重复机制"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "区分草稿与履约、退款规则正确，但内容重复堆砌"
+  },
+  {
+    "n": 4,
+    "accuracy": 0,
+    "natural": 0,
+    "relevance": 0,
+    "note": "完全未回应路线变化与重复推荐触发条件，仅复读预览"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改价并查询余额信用，未确认付款，数据准确"
+  }
+]

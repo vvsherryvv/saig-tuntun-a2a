@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "核对项完整，积分冻结与放款规则准确，贴合交接场景。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "目的地、物品状态、留证与争议处理齐全，回应闷热发软问题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确发单方同意支出、接单方本人确认，区分志愿者角色，准确。"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "答成托管放款规则，未回应临时保管责任与时限，偏题。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "倒序改单结果正确，余额与额度信息完整，符合原话。"
+  }
+]

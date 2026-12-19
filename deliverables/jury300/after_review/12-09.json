@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明发单方确认支出、接单方本人确认，托管与放款规则正确。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确草稿不自动通过或撤销，需本人确认或取消，回应到位。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明权限不随角色切换改变，双方各自确认，切题流畅。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "强调非走形式、缺对应方同意积分不动，准确回应两单状态。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改两单并查余额信用，数据与规则一致，信息完整。"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "两单信息准确，但未说明预览如何展示，漏答平台预览方式"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "重复列出取送与酬谢，未正面回答派单前能否看清"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "公开字段与访客可见范围回答完整，语气自然"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 0,
+    "relevance": 0,
+    "note": "答成托管放款与名片规则，完全未回应两单预览差异"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改单为40积分并查询专业，均正确且简洁"
+  }
+]

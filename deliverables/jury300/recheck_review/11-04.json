@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "草稿未冻结、公共点、访客权限均准确，回应隐私与保护。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分必须公开与不必展开，强调接单方确认，切题流畅。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "匹配规则准确，但重复草稿与隐私说明，略冗长。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "给出大概位置与宽时段写法，并说明不保证准时，贴合。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "改价与余额信用均正确，但信用公式解释偏多，略冗余。"
+  }
+]

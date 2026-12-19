@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "边界判断正确，但大段粘贴示例日记与名片规则，冗余。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确限定未确认阶段不写路线品类积分，简洁切题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确不可代写已接单，并说明本人确认流程，回应完整。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分已删单与真实时间线，指出敏感信息不写，切题。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改价并查询余额，未确认付款，额度说明准确。"
+  }
+]

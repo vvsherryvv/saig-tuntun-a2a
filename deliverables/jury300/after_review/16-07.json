@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确解释状态与积分分句可避免歧义，表达流畅贴合。"
+  },
+  {
+    "n": 2,
+    "accuracy": 0,
+    "natural": 0,
+    "relevance": 0,
+    "note": "答非所问，未回答合并条件与边界，且生硬套话。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "权限边界与指代问题回答到位，但末尾堆砌无关规则略冗余。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "顺序与动词原理清晰，贴合场景且表达自然。"
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "改单与信用分已给出，但未说明为何分开措辞，且未提版本核对。"
+  }
+]

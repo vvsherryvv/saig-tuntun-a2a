@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "只复述订单状态，未解读超时与到达记录含义"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "结算规则基本正确，但把待确认订单说成草稿不扣分略混"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "重复规则，未回答邀请时效与到达判定优先关系"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "照搬上轮规则，未说明系统如何区分虚假到达记录"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改单并查询余额信用，数据与公式均正确"
+  }
+]

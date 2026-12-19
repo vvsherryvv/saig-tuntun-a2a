@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "规则陈述准确，但未答交接需核对哪些信息，只让问主人"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "答非所问，堆砌托管放款规则，未回应闷热包装与确认目的地"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "明确主人确认支出、接单方本人确认，切题；后半段托管规则冗余"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未答临时保管责任与时限，只复述托管退款规则，答非所问"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "倒序改单正确，余额174、托管0、剩余114均准确，简洁清晰"
+  }
+]

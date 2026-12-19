@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookHeart, Download, Check } from "lucide-react";
 import { Badge, Button, Spinner, ErrorBanner, cn } from "../components/ui";
 import {
   tuntunApi,
-  type HelpOrder,
   type StudentProfile,
   type TuntunDiary,
   type PersonalityKey,
-  type PersonalityProfile,
 } from "../tuntun-api";
 
 type Props = { activeStudentId: number; students: StudentProfile[] };
@@ -17,16 +16,16 @@ const labels: Record<string, string> = {
   order_code: "订单",
   reward_points: "虚拟积分",
   protocol_steps: "协议步骤",
-  privacy_leaks: "隐私泄露",
+  reviews: "评价条数",
   saved_minutes: "节省分钟",
   agents_contacted: "联系豚豚数",
 };
 const stats = (d: TuntunDiary) =>
   Object.entries(d.stats)
-    .filter(([k]) => k !== "order_code" && k !== "protocol_steps")
+    .filter(([k]) => k !== "privacy_leaks" && k !== "order_code" && k !== "protocol_steps")
     .map(([k, v]) => {
-      if (k === "privacy_leaks" && Number(v) === 0) return "隐私零泄露";
-      if (k === "agents_contacted") return `联系邻楼 ${v} 位`;
+
+      if (k === "agents_contacted") return `邀请记录 ${v} 次`;
       if (k === "saved_minutes") return `省下 ${v} 分钟`;
       if (k === "reward_points") return `虚拟积分 ${v}`;
       return (labels[k] ?? k) + " " + v;
@@ -107,46 +106,29 @@ function Mascot({ kind }: { kind: PersonalityKey }) {
 }
 
 export default function DiaryStudioPage({ activeStudentId, students }: Props) {
+  const qc = useQueryClient();
   const student = students.find((s) => s.id === activeStudentId);
-  const [saved, setSaved] = useState<Record<number, PersonalityKey>>({});
-  const kind = saved[activeStudentId] ?? student?.personality ?? "warm";
-  const [profiles, setProfiles] = useState<PersonalityProfile[]>([]);
-  const [diaries, setDiaries] = useState<TuntunDiary[]>([]);
-  const [orders, setOrders] = useState<HelpOrder[]>([]);
-  const [orderId, setOrderId] = useState(0);
+  const kind=student?.personality ?? "warm";
+  const gallery = useQuery({
+    queryKey: ["personal-diaries", activeStudentId],
+    queryFn: () => tuntunApi.listDiaries(activeStudentId),
+  });
+  const list = useQuery({
+    queryKey: ["personal-orders", activeStudentId],
+    queryFn: () => tuntunApi.listOrders(activeStudentId),
+  });
+  const profiles = gallery.data?.personalities ?? [];
+  const diaries = gallery.data?.diaries ?? [];
+  const orders = (list.data ?? []).filter(
+    (o) => o.requester?.id === activeStudentId && o.helper && (o.status === "released" || o.status === "frozen"),
+  );
+  const [chosenId, setOrderId] = useState(0);
+  const orderId = orders.find((o) => o.id === chosenId)?.id ?? orders[0]?.id ?? 0;
   const [selected, pick] = useState<number>();
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  const [attempt, retry] = useState(0);
   const mascot = useRef<HTMLDivElement>(null);
   const diary = diaries.find((d) => d.id === selected) ?? diaries[0];
-  useEffect(() => {
-    let live = true;
-    setError("");
-    Promise.all([
-      tuntunApi.listDiaries(),
-      tuntunApi.listOrders(),
-      tuntunApi.overview(),
-    ])
-      .then(([data, list, overview]) => {
-        if (!live) return;
-        setSaved(
-          Object.fromEntries(
-            overview.students.map((s) => [s.id, s.personality]),
-          ),
-        );
-        setProfiles(data.personalities);
-        setDiaries(data.diaries);
-        setOrders(list);
-        setOrderId(list[0]?.id ?? 0);
-      })
-      .catch((e) => {
-        if (live) setError(e.message || "加载失败");
-      });
-    return () => {
-      live = false;
-    };
-  }, [attempt]);
   async function perform(action: string, task: () => Promise<void>) {
     setBusy(action);
     setError("");
@@ -160,37 +142,29 @@ export default function DiaryStudioPage({ activeStudentId, students }: Props) {
   }
   function save(key: PersonalityKey) {
     return perform("保存性格", async () => {
-      const { student } = await tuntunApi.setPersonality(activeStudentId, key);
-      setSaved((prev) => ({ ...prev, [activeStudentId]: student.personality }));
+      await tuntunApi.setPersonality(activeStudentId, key);
+      await qc.invalidateQueries({ queryKey: ["tuntun-overview"] });
     });
   }
   function generate() {
     return perform("生成日记", async () => {
-      const generated = await tuntunApi.generateDiary(orderId, kind);
-      // Creation can omit the owner fields joined by the gallery endpoint.
-      const owner =
-        orders.find((o) => o.id === orderId)?.requester ??
-        students.find((s) => s.id === generated.student_id);
-      const item = {
-        ...generated,
-        nickname: generated.nickname ?? owner?.nickname ?? "求助同学",
-        agent_name: generated.agent_name ?? owner?.agent_name ?? "豚豚",
-        building: generated.building ?? owner?.building ?? "",
-        is_sample: false,
-      };
-      setDiaries((prev) => [item, ...prev.filter((d) => d.id !== item.id)]);
+      const item = await tuntunApi.generateDiary(orderId, activeStudentId, kind);
+      await Promise.all([gallery.refetch(), qc.invalidateQueries({ queryKey: ["tuntun-overview"] })]);
       pick(item.id);
     });
   }
-  if (!profiles.length)
-    return error ? (
-      <>
-        <ErrorBanner message={error} />
-        <Button onClick={() => retry(attempt + 1)}>重新加载</Button>
-      </>
-    ) : (
-      <Spinner />
+  if (gallery.isError || list.isError)
+    return (
+      <Button
+        onClick={() => {
+          void gallery.refetch();
+          void list.refetch();
+        }}
+      >
+        加载日记失败，重新加载
+      </Button>
     );
+  if (!profiles.length) return <Spinner />;
   return (
     <div className="space-y-5 text-sm">
       <header className="flex flex-wrap items-center gap-3">
@@ -252,7 +226,7 @@ export default function DiaryStudioPage({ activeStudentId, students }: Props) {
           disabled={!!busy || !orders.length}
           onChange={(e) => setOrderId(Number(e.target.value))}
         >
-          {!orders.length && <option value={0}>暂无订单，请先发起互助</option>}
+          {!orders.length && <option value={0}>暂无可写日记的订单，请等待接单</option>}
           {orders.map((o) => (
             <option key={o.id} value={o.id}>
               {o.requester?.nickname} · {o.title}（{o.dropoff_loc}）

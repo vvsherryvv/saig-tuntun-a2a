@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明两单均为草稿、不冻结不邀约，回应完整流畅。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分放弃与确认后无人接单，日记不记录、积分退回，准确。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "分别校验两单在上限内，合计超7但非单笔违规，解释到位。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明日记按接单时间线、草稿不占位，序号与日记分离，准确。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改两单为30和11积分并查询专业，均正确且未托管。"
+  }
+]

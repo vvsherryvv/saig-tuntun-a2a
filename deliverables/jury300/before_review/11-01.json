@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确列出两单待确认未托管信息，回应能否查看，简洁流畅。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "重复订单信息，未直接说明平台可查到哪一步，仅隐含待确认。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明公开字段与笔记权限，回应未确认单可见性，较完整。"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "只讲通用流程，未明确无人确认如何处理及提示，后半段跑题。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改为11积分并给出余额额度，说明草稿确认后托管，准确流畅。"
+  }
+]

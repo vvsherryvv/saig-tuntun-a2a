@@ -18,6 +18,9 @@ import uvicorn
 def main() -> None:
     host = os.getenv("FDE_HOST", "127.0.0.1")
     port = int(os.getenv("FDE_PORT", "8811"))
+    if host not in ("127.0.0.1", "::1", "localhost"):
+        raise SystemExit("未鉴权的虚拟校园演示仅支持本机回环地址。")
+    os.environ["TUNTUN_LOCAL_DEMO"] = "1"
     uvicorn.run("backend.app.main:app", host=host, port=port, reload=False)
 
 

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "隐私规则准确，但未答取送点时限需透露哪些信息"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "重复上轮内容，未区分必须给取送人看的信息"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "匹配权重与预览有回应，但未说明如何避免暴露住址联系方式"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "堆砌规则和预览，未给出紧时限下约定取送点的具体做法"
+  },
+  {
+    "n": 5,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "误判为违规拒绝，未改酬谢也未查余额信用"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确拟单并说明确认后托管，回应送到门口，流畅。"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未改位置，反问物品名；第二单奶茶已明确，略生硬。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "预览与权重正确，但未答两单能否合并同趟。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "规则陈述正确，但未直接答自拎转交是否影响位置确认。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改第二单为40积分并查专业，均准确回应。"
+  }
+]

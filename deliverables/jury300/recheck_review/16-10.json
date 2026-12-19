@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿无时间戳，日记按实际时间线，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确草稿不进订单记录、按实际时间排序，切题流畅。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "拒绝把草稿写成优势，给出如实记法，合理且完整。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分反事实与当前状态，说明按实际完成先后排，准确。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "改价与额度专业均答对，但先称无数据后补答，略冗余。"
+  }
+]

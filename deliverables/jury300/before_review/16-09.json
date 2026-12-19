@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明无昵称设置，按物品路线称呼，回应完整自然"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "代号优先昵称辅助的建议合理，但平台展示规则属推测需核验"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "信用构成与订单状态划分正确，但罗列数据略堆砌，未直答未确认影响"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "缓存延迟解释合理，但回忆记录机制属臆断，需核验"
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未执行更改合理，但未查余额信用分，且称字段顺序无法核实生硬"
+  }
+]

@@ -9,6 +9,9 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -24,6 +27,7 @@ from core.llm_client import LLMClient
 from backend.app.db import Database, hash_password, utc_now_iso, verify_password
 from backend.app.tuntun_db import init_tuntun_schema
 from backend.app.tuntun_routes import build_tuntun_router
+from backend.app.tuntun_timeout import timeout_lifespan
 from backend.app.schemas import (
     AIRun,
     AskRequest,
@@ -109,24 +113,35 @@ def _row_to_item(row: Any, notes: list[ItemNote] | None = None) -> WorkspaceItem
     )
 
 
-def create_app(db_path: Path | None = None, frontend_dist: Path | None = None) -> FastAPI:
+def create_app(db_path: Path | None = None, frontend_dist: Path | None = None, *, tuntun_demo: bool = False) -> FastAPI:
     resolved_db = db_path or Path(os.getenv("FDE_DB_PATH", str(TEMPLATE_ROOT / "data" / "workbench.db")))
     resolved_dist = frontend_dist or (TEMPLATE_ROOT / "frontend" / "dist")
     db = Database(resolved_db)
     init_tuntun_schema(db)
     llm = LLMClient()
     if llm.config.base_url == "https://api.openai.com/v1" and not llm.config.api_key:
-        llm.config.base_url = "https://llm.markyin.com/v1"
-        llm.config.model = "qwen4-max"
+        llm.config.base_url = "https://api.deepseek.com"
+        llm.config.model = "deepseek-flash"
 
     app = FastAPI(
+        lifespan=timeout_lifespan(db, tuntun_demo),
         title="Tuntun A2A Campus Mutual-Aid Platform API",
         version="1.0.0",
         description="Wuhan Youth Card Tuntun A2A Campus Mutual-Aid Platform (#11-#16).",
     )
     app.state.db = db
     app.state.llm = llm
-    app.include_router(build_tuntun_router(db, llm))
+    def require_demo():
+        if not tuntun_demo:
+            raise HTTPException(403, "虚拟同学体验仅支持本机演示，请使用 run.sh 启动")
+
+    app.include_router(build_tuntun_router(db, llm), dependencies=[Depends(require_demo)])
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, exc: RequestValidationError):
+        if request.url.path.startswith("/api/tuntun/"):
+            return JSONResponse({"detail": "参数格式或长度不正确，请检查后重试。"}, status_code=422)
+        return await request_validation_exception_handler(request, exc)
 
     def _extract_token(request: Request) -> str | None:
         cookie_token = request.cookies.get(SESSION_COOKIE)
@@ -798,4 +813,4 @@ def create_app(db_path: Path | None = None, frontend_dist: Path | None = None) -
     return app
 
 
-app = create_app()
+app = create_app(tuntun_demo=os.environ.get("TUNTUN_LOCAL_DEMO") == "1")

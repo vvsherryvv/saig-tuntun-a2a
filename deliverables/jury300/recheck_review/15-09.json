@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿不冻结不派单，无跨单排序，重复推荐不保证避免。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确给出五维加权、同分规则和每轮3人，并说明无跨单去重承诺。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "退款与草稿影响答对，但末尾插入无关预览列表，略偏题。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确回应路线长短只影响各自距离分，不改变重复推荐触发条件。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改两单并查询余额信用，未确认付款，额度与信用计算正确。"
+  }
+]

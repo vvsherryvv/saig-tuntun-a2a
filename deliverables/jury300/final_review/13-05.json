@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "酬谢8/9正确，但称看不到已确认订单与上下文两单待确认矛盾"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "放款规则正确，但称未确认不冻结不邀约与已发单待确认不符"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "酬谢不按距离、缺距离数据不臆断，回应完整流畅"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "确认才放款、无自动倒计时、超时退款转人工均准确"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改第二单29分、专业计算机科学、剩114额度均正确"
+  }
+]

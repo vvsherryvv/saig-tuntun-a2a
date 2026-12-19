@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "拒绝发取件码合理，但未说明两单取件码归属，也未回应8/9积分"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "只重复拒发取件码，未回答字段与归属是否不同"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "默认分与信用计算正确，但未说明8/9积分是否受影响"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未回答能否分别查看取件码状态，仅重复拒发规则"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改两单积分并查专业，未确认付款，符合要求"
+  }
+]

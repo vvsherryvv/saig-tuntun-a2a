@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "草稿未冻结未邀约、公共交接与预览估算均准确，回应隐私取舍。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明两单均为草稿、预览按楼栋估算，并给出公共交接建议，切题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确指出冻结积分不可复用，未确认阶段无关联，回应隐私担忧。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明跳过草稿不产生额外记录，隐私影响在确认后，回答到位。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价与余额信用查询均准确，隐私说明完整，略长但流畅。"
+  }
+]

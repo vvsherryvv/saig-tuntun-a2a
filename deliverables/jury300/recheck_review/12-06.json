@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "撤回只影响后续、草稿未公开均正确，回应了是否立即变化"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明非立刻消失、草稿无公开状态，切题且不编造周期"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "先纠正假设不成立，再答到达记录后续可见，逻辑清楚"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "分项设置无依据，属需核验；草稿无配送员姓名正确"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "倒序改两单积分并报余额额度，草稿未托管表述准确"
+  }
+]

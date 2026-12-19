@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确不能代确认，规则准确，回应直接。"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "只复述规则，未按两单状态说明可/不可条件。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "答成候选排序，未回应积分与未确认状态权重。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "规则正确但未直接回答差别是否改变判断。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "倒序改价正确，余额信用及额度说明完整。"
+  }
+]

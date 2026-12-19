@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确不展示宿舍号手机号，并提醒勿公开填写，回应到位。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明先拦截后修改而非先发布再隐藏，并给替代写法，切题。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明楼栋时段本身不拦截，隐私检查先于业务，回应完整。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分当前展示与已读不可收回，并补充被拦截情形，准确。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第一单为19分并查余额信用，数据与公式一致。"
+  }
+]

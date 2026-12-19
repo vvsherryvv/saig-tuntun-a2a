@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "草稿不产生信用记录、公式与履约率口径均正确，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明无确认则无变化，并给出放款、评价、争议触发点与设计原因。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "未结合日记时间线内容，仅泛称草稿不进时间线，对应关系未答。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确信用不看金额看确认与履约，两单情形分别说明，切题。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第一单为15积分并查询信用93.8及明细，均正确。"
+  }
+]

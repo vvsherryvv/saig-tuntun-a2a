@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确区分草稿与标签设置，回应两单思路，未编造。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "可见范围说明正确，但重复名片字段与撤回内容，略冗余。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "思路合理，但混入未请求的告警与评价查询结果，需核验。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分地点变更与标签可见性，强调双方确认，理由完整。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价与信用查询均回应，边界清楚；未说明版本核对略欠。"
+  }
+]

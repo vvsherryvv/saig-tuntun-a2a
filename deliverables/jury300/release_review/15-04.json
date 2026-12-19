@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "草稿不冻结、公共交接、预览非实时均准确，回应取舍与隐私。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明不追问位置、只按自述粗判，未编造距离，切题流畅。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "未确认不冻结、冻结不可复用、退款排除均正确，回应关联担忧。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分看过草稿与确认订单的留痕，解释清楚，无编造。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "改价与余额信用查询均正确，但信用公式堆砌略冗余。"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "未确认不等于未冻结，草稿不冻结但已发单可能冻结，需核验"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "称未确认无资金影响不准确，已发单可能已冻结，需核验"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "称未确认不邀约、只是草稿与事实不符，两单已待确认"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "送达证据优先、未确认不决定归属，回应完整准确"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改两单并查专业，未做其他操作，符合要求"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "草稿不冻结不派单、预览按本人楼栋、最多3人排序均准确，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "确认草稿可看清位置酬谢，冻结取三者最小，准确流畅。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "公开字段与访客权限准确，但先泛说再列具体，略冗余。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分草稿与已派走假设，预览不因跨单变化，准确。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "仅改第二单为40积分并查专业，未做多余操作，准确。"
+  }
+]

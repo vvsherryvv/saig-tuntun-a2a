@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "两单状态、时限与积分准确，预览规则完整，回应切题。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "起点终点核对正确，但未给核对思路，仅复述订单。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未回应代号与昵称对应，堆砌预览和名片规则，答非所问。"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未答能否发现变化及核对终点，只堆规则与预览。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "倒序改单正确，余额与限额说明完整，草稿未托管。"
+  }
+]

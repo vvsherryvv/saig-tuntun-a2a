@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "拒答生硬，未答一般会问哪些细节，仅称未公开"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 2,
+    "note": "卡点分析合理，但称两单只是草稿与待确认不符"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "名字与口语改写均贴合，回应完整流畅"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "路线变化与顺路感分析清楚，回应完整"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价与额度专业查询均正确，但未提版本核对"
+  }
+]

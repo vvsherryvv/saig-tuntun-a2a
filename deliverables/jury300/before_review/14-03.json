@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "告警0条、风险扣分0正确，但未答是否只提醒本人"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "复读模板，未答哪单先提示，属答非所问"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未回应交接安全与收货信息是否入预警"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未答地点不同是否影响提示，仅重复规则"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按倒序改40/16并查专业，均正确"
+  }
+]

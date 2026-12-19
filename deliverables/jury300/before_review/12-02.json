@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "字段与撤回规则准确，但未讲两单标签具体怎么设及依据"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "可见范围与撤回影响说明清楚，回应完整"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "只泛述评价与风控，未答如何避免偏好反复暴露"
+  },
+  {
+    "n": 4,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "答非所问，未处理取件点变更，只重复名片字段"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改单为28积分并查信用93.8，边界说明到位"
+  }
+]

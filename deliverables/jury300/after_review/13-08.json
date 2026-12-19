@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "note": "回应了不改动与托管边界，切题",
+    "relevance": 2
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "note": "两问均实质回应，切题",
+    "relevance": 2
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "note": "兼顾提醒与边界说明，切题",
+    "relevance": 2
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "note": "直接回答不影响第一单，切题",
+    "relevance": 2
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 2,
+    "note": "未明确仅草稿待确认，也未提版本核对",
+    "relevance": 1
+  }
+]

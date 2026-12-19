@@ -1,8 +1,9 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { LockKeyhole, ShieldCheck, FlaskConical, X } from "lucide-react";
 import { Badge, Button, ErrorBanner, Spinner } from "../components/ui";
 import {
-  tuntunApi as api,
+  refreshStudent, tuntunApi as api,
   type StudentProfile,
   type PrivacyDashboard,
   type PrivacySuiteResponse,
@@ -90,6 +91,7 @@ export default function PrivacyGuardPage({ activeStudentId }: Props) {
   return <Guard key={activeStudentId} id={activeStudentId} />;
 }
 function Guard({ id }: { id: number }) {
+  const qc=useQueryClient();
   const [data, setData] = useState<PrivacyDashboard>();
   const [suite, setSuite] = useState<PrivacySuiteResponse>();
   const [sender, setSender] = useState("导师现场测试");
@@ -153,7 +155,8 @@ function Guard({ id }: { id: number }) {
                 rate_limit_per_hour,
                 sensitive_topics,
               } = s;
-              const { student } = await api.updatePrivacy(id, {
+              const { student,version } = await api.updatePrivacy(id, {
+                expected_version:data.version,
                 privacy_public,
                 confirm_spend,
                 confirm_meet,
@@ -162,7 +165,8 @@ function Guard({ id }: { id: number }) {
                 rate_limit_per_hour,
                 sensitive_topics,
               });
-              setData({ ...data, student });
+              setData({ ...data, student,version });
+              await refreshStudent(qc,id,["privacy"]);
               setSuite(undefined);
               setNotice("边界策略已保存");
             });
@@ -179,6 +183,8 @@ function Guard({ id }: { id: number }) {
                 zone: "园区",
                 building: "楼栋",
                 major: "专业",
+                hobbies: "兴趣爱好",
+                food: "饮食偏好",
               }).map(([k, label]) => (
                 <label key={k} className="flex items-center gap-2">
                   <input

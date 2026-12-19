@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "两单状态、积分、路线、时限均准确，表达清晰。"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "规则大体正确，但未答日记如何记录，且夹带无关日记。"
+  },
+  {
+    "n": 3,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未按假设10分上限判断，答非所问，还误报单笔50。"
+  },
+  {
+    "n": 4,
+    "accuracy": 0,
+    "natural": 0,
+    "relevance": 0,
+    "note": "直接报错未回应顺序问题，属无有效回复。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "倒序改两单并查专业，结果与公开名片一致。"
+  }
+]

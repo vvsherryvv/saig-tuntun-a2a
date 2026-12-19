@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import PersonalCard from "../components/PersonalCard";
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookHeart, Check, LockKeyhole, ShieldCheck, X } from "lucide-react";
-import { tuntunApi, type StudentProfile } from "../tuntun-api";
+import { refreshStudent, tuntunApi, type StudentProfile } from "../tuntun-api";
 import DiaryStudioPage from "./DiaryStudioPage";
 
 type Props = { activeStudentId: number; students: StudentProfile[] };
@@ -18,6 +19,7 @@ export default function MyTuntunPage(props: Props) {
         <h1 className="text-xl font-semibold">
           {student?.nickname ?? "我"}的专属豚豚伙伴
         </h1>
+        {!privacy && student && <PersonalCard key={student.id} id={student.id} />}
         <div className="flex rounded-full bg-white p-1 shadow-sm">
           {["豚豚日记与性格", "我的隐私守护"].map((label, i) => (
             <button
@@ -56,14 +58,22 @@ function Privacy({ id }: { id: number }) {
     ) : (
       <p>正在打开你的守护设置…</p>
     );
-  return <Settings initial={query.data.student} />;
+  return <Settings initial={query.data.student} version={query.data.version} />;
 }
 
-function Settings({ initial }: { initial: StudentProfile }) {
+function Settings({ initial,version }: { initial: StudentProfile; version:string }) {
+  const qc = useQueryClient();
   const [s, setStudent] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [draftVersion,setDraftVersion]=useState(version);
+  const [dirty,setDirty]=useState(false);
+  useEffect(()=>{
+    if (!dirty) {setStudent(initial);setDraftVersion(version);}
+    else if (draftVersion!==version) setNotice("设置已变化，请重新加载后核对。");
+  },[dirty,draftVersion,initial,version]);
   function edit(patch: Partial<StudentProfile>) {
+    setDirty(true);
     setStudent({ ...s, ...patch });
     setNotice("");
   }
@@ -81,6 +91,7 @@ function Settings({ initial }: { initial: StudentProfile }) {
     } = s;
     try {
       const result = await tuntunApi.updatePrivacy(s.id, {
+        expected_version:draftVersion,
         privacy_public,
         confirm_spend,
         confirm_meet,
@@ -90,9 +101,11 @@ function Settings({ initial }: { initial: StudentProfile }) {
         sensitive_topics,
       });
       setStudent(result.student);
+      await refreshStudent(qc,s.id,["privacy"]);
+      setDirty(false);
       setNotice("已保存，豚豚会按你的选择守护你。");
-    } catch {
-      setNotice("这次没保存成功，请再试一次。");
+    } catch(e) {
+      setNotice(e instanceof Error ? e.message : "这次没保存成功，请再试一次。");
     } finally {
       setBusy(false);
     }
@@ -117,6 +130,8 @@ function Settings({ initial }: { initial: StudentProfile }) {
                 zone: "校区",
                 building: "楼栋",
                 major: "专业",
+                hobbies: "兴趣爱好",
+                food: "饮食偏好",
               }).map(([key, label]) => {
                 const checked = s.privacy_public.includes(key);
                 return (
@@ -165,7 +180,7 @@ function Settings({ initial }: { initial: StudentProfile }) {
           </section>
           <section className={card}>
             <h2 className="text-base font-semibold">
-              这三件事，豚豚必须先问我
+              敏感消息授权提醒（发单始终需确认）
             </h2>
             {(
               [
@@ -226,7 +241,7 @@ function Settings({ initial }: { initial: StudentProfile }) {
           <button className="bg-brand w-full rounded-xl py-3 font-medium text-white disabled:opacity-60">
             {busy ? "正在保存…" : "保存我的守护设置"}
           </button>
-          {notice && <p role="status">{notice}</p>}
+          {notice && <p role="status">{notice} {dirty && <button type="button" className="underline" onClick={async()=>{await refreshStudent(qc,s.id,["privacy"]); setDirty(false);setNotice("");}}>放弃草稿并重新加载</button>}</p>}
           <button
             type="button"
             className="text-left text-xs leading-5 text-teal-800 hover:underline"

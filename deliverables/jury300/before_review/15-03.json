@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答两单谁优先，反给接单者预览；排序规则正确但答非所问"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "规则正确说明非按积分，但重复预览且未点明两单排序"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "撤回与公开规则正确，但未答对未确认订单推荐的影响"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 0,
+    "note": "完全未回应反事实，只重复规则和预览，答非所问"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话先改第二单35再改第一单20，并正确查询专业，简洁完整"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿可见、未冻结未邀约，回应能否查看。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "给出两单草稿状态与单号路线，并说明可查进度。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "权限规则正确，但末尾名片字段说明冗余。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "区分草稿与邀约无人接，提示说明到位，但名片段落无关堆砌。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改为11积分并准确报可用174、托管0及限额。"
+  }
+]

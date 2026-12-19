@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "权重与酬谢不参与排序均正确，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "解释酬谢不进公式、距离仅占35%，切题清晰。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "区分咨询与委托阶段，说明酬谢不加分，合理。"
+  },
+  {
+    "n": 4,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "误称资料未公开，未答空闲时段与信用指标。"
+  },
+  {
+    "n": 5,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "改单与信用查询正确，但未说明权重前后不变。"
+  }
+]

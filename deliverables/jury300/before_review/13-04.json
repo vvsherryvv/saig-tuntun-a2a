@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "两单待确认未托管、确认后冻结及退款规则均准确，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答顺序是否影响状态，只重复托管规则，属泛泛回应。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未说明拒单重协商后托管时点变化，仅复述通用流程。"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未回应第二单不确认及拖到明天的托管时点，答非所问。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改第一单为15分并给出余额、限额与信用分，数据准确完整。"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答查询记录是否保存，只堆日记与公开规则，答非所问"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确规则未承诺日志保留，区分草稿与日志，回应较完整"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答查询记录是否关联信用，只贴日记和信用公式，偏题"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答删除后痕迹与信息归属，重复日记和信用公式，答非所问"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改第一单为14分并查余额信用，第二单未动未确认，回应完整"
+  }
+]

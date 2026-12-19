@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "余额额度数据准确，但夹带放款退款等无关规则，略冗长"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "直接答出均不冻结、不可用为0，简洁切题"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确评价不影响余额额度，并说明确认收货后才评，准确"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "答出改价不冻结、确认后分别校验，并说明本轮未改，切题"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第一单为19并查询余额，信息完整准确"
+  }
+]

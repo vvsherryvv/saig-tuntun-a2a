@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未答隔多久算异常，只泛述规则；托管0与待确认单不符"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 1,
+    "note": "语气自然但未答第二单是否连带；托管0与待确认单不符"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 0,
+    "relevance": 1,
+    "note": "未答仲裁看频率还是看单子；规则堆砌重复生硬"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 0,
+    "relevance": 1,
+    "note": "未答第二单先确认对第一单风险的影响；整段规则堆砌"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改单为11分并准确报专业与剩余额度，回应完整"
+  }
+]

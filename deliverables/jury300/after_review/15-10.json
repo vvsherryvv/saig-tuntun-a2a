@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "同分先近再编号、草稿不冻结均正确，回应完整流畅。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "排序不看积分与提交先后，草稿不冻结、确认流程说明准确。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "同分排序非刷分信号，预警条件与未确认无风险均正确。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "排序与确认区分正确，但表述冗长重复，略绕。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价15、专业计算机科学、剩余114额度均准确，回应完整。"
+  }
+]

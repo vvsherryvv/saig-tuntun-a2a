@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "规则准确，但未直接指出两单备注具体哪些字段公开，需查可见性；后半段名片信息冗余。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确回答不会检索到，并补充已公开内容不可收回，切题流畅。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "核心回答准确，但大段重复名片与性格说明，显得堆砌。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "直接说明跨单不可见，逻辑清楚，回应完整。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "改价与余额信用均正确，但信用公式和规则解释过多，超出只查余额信用。"
+  }
+]

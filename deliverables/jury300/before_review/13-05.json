@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "两单积分、路线、待确认状态均准确，直接回应。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "放款规则与超时退款说明正确，但未答群里是否有人卡住。"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 1,
+    "relevance": 1,
+    "note": "未比较两单路线顺路，也未答酬谢是否挂钩距离，堆砌规则。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 1,
+    "note": "未确认不自动放款正确，但未明确有无超时提醒，只泛谈退款。"
+  },
+  {
+    "n": 5,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "未改第二单为29积分，也未查剩余额度与专业，答非所问。"
+  }
+]

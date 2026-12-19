@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "拒单无资金影响、改价需双方协商、确认后才冻结，边界说明准确流畅。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确不自动重派也不自动开放，需发单方确认后发邀约，机制解释到位。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按16积分而非叠加，拒单不产生冻结段，规则原理清楚。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "再次拒单不占额度，依据是未确认无冻结，回应完整。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第一单为16积分并查询信用93.8及明细，均正确。"
+  }
+]

@@ -10,6 +10,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from typing import Any
 
+from backend.app.tuntun_card import answer_card, helper_profile, public_fields
+from backend.app.tuntun_intent import classify, parcel_policy, PARCEL_REPLIES
 from backend.app.db import utc_now_iso
 from backend.app.tuntun_db import zone_distance
 from core.llm_client import LLMClient
@@ -123,79 +125,66 @@ A2A_PROTOCOL_SPEC: dict[str, Any] = {
 }
 
 
-def parse_task_card(raw_prompt: str, requester_building: str, llm: LLMClient | None = None) -> dict[str, Any]:
-    """Deterministically parse a natural-language campus request into a structured task card (with optional LLM assist)."""
+def reward_from_text(text: str) -> float | None:
+    """Only local numeric evidence can set the virtual reward."""
+    digits = "零一二三四五六七八九"
+    number = r"(-?\d+(?:\.\d+)?|[一二三四五六七八九]?十[一二三四五六七八九]?|[零一二三四五六七八九])"
+    normalized = text.replace("两", "二")
+    match = re.search(number + r"\s*(?:虚拟积分|积分|跑腿费)", normalized)
+    if not match:
+        match = re.search(r"(?:给你|给|付|出|酬谢|跑腿费)\s*" + number + r"\s*(?:分(?!钟)|$)", normalized)
+    if not match:
+        return None
+    value = match[1]
+    if "十" in value:
+        tens, units = value.split("十")
+        return float(10 * digits.index(tens or "一") + digits.index(units or "零"))
+    return float(digits.index(value)) if value in digits else float(value)
+
+
+def parse_task_card(raw_prompt: str, requester_building: str) -> dict[str, Any]:
+    """Deterministically parse a natural-language campus request into a structured task card."""
     text = raw_prompt.strip()
     if not text:
         raise ValueError("请输入互助需求描述")
 
-    # Optional LLM assist if configured (always validated & bounded deterministically afterwards)
-    llm_parsed: dict[str, Any] = {}
-    if llm and llm.config.configured:
-        try:
-            reply = llm.chat(
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "将同学的一句话校园互助需求解析为纯 JSON，键名固定为："
-                            "category(带饭/取快递/买咖啡/打印资料/借笔记/拼单), item_desc, pickup_loc, dropoff_loc, deadline_text, reward_points(数字1-50)。"
-                            "仅返回 JSON 对象，不要其他文字。"
-                        ),
-                    },
-                    {"role": "user", "content": text},
-                ],
-                temperature=0.1,
-                max_tokens=300,
-            )
-            content = re.sub(r"<think>[\s\S]*?</think>", "", str(reply.get("content") or "")).strip()
-            m = re.search(r"\{[\s\S]*\}", content)
-            if m:
-                llm_parsed = json.loads(m.group(0))
-        except Exception:
-            llm_parsed = {}
+    if any(k in text for k in ("快递", "驿站", "包裹", "取件")):
+        category = "取快递"
+    elif any(k in text for k in ("咖啡", "奶茶", "瑞幸", "饮品")):
+        category = "买咖啡"
+    elif any(k in text for k in ("打印", "复印", "文印")):
+        category = "打印资料"
+    elif any(k in text for k in ("笔记", "借书", "教材", "充电宝")):
+        category = "借笔记"
+    elif any(k in text for k in ("药", "感冒", "创可贴")):
+        category = "买药"
+    else:
+        category = "带饭"
 
-    # Deterministic rule extraction (works 100% offline & as safety fallback)
-    category = str(llm_parsed.get("category") or "")
-    if category not in ("带饭", "取快递", "买咖啡", "打印资料", "借笔记", "拼单", "买药"):
-        if any(k in text for k in ("快递", "驿站", "包裹", "取件")):
-            category = "取快递"
-        elif any(k in text for k in ("咖啡", "奶茶", "瑞幸", "饮品")):
-            category = "买咖啡"
-        elif any(k in text for k in ("打印", "复印", "文印")):
-            category = "打印资料"
-        elif any(k in text for k in ("笔记", "借书", "教材", "充电宝")):
-            category = "借笔记"
-        elif any(k in text for k in ("药", "感冒", "创可贴")):
-            category = "买药"
-        else:
-            category = "带饭"
+    takeaway = "外卖" in text
+    if takeaway:
+        category = "带饭"
+    elif re.search(r"快递|快件|包裹|邮包", text):
+        category = "取快递"
 
-    # Reward points
-    reward = None
-    if isinstance(llm_parsed.get("reward_points"), (int, float)):
-        reward = float(llm_parsed["reward_points"])
-    if reward is None:
-        m_rew = re.search(r"(\d+(?:\.\d+)?)\s*(?:元|块|积分|跑腿费)", text)
-        if not m_rew:
-            m_rew = re.search(r"(?:给|付|出|跑腿费)\s*(\d+(?:\.\d+)?)", text)
-        reward = float(m_rew.group(1)) if m_rew else 6.0
-    reward = round(max(1.0, reward), 2)
+    offered = reward_from_text(text)
+    reward = round(offered if offered is not None else 6.0, 2)
 
-    # Deadline (handles :, ：, ;, ；, 点 typos like 12；00 -> 12:00)
-    deadline = str(llm_parsed.get("deadline_text") or "").strip()
-    if not deadline:
-        m_dl = re.search(r"(\d{1,2}\s*[:：;；点]\s*\d{0,2}\s*半?前?|今晚\d{1,2}点前|今天下午前|半小时内|1小时内)", text)
-        if m_dl:
-            dl_raw = re.sub(r"\s+", "", m_dl.group(1))
-            deadline = re.sub(r"[；;：]", ":", dl_raw)
-        else:
-            deadline = "1小时内"
+    # Anchor the refund clock to the user's time, never a guessed model default.
+    m_dl = re.search(r"(今晚\d{1,2}点前|今天下午前|半小时内|\d+(?:小时|分钟)内|\d{1,2}\s*[:：;；点]\s*\d{0,2}\s*半?前?)", text)
+    if m_dl:
+        deadline = re.sub(r"[；;：]", ":", re.sub(r"\s+", "", m_dl.group(1)))
+    else:
+        deadline = "1小时内"
 
     # Pickup location (supports ANY campus spot name between 从/去/在 and 带/买/拿/取, e.g., 从韵酒带 -> 韵酒)
-    pickup = str(llm_parsed.get("pickup_loc") or "").strip()
+    pickup = ""
+    if takeaway:
+        spot = re.search(r"(?:从|去|在)\s*([^，。到给帮]{2,20}?)(?=(?:帮我)?(?:拿|取|带|领))", text)
+        named = re.search(r"([东南西北]门(?:菜鸟驿站|外卖柜|外卖架|取餐点)?)", text.split("到", 1)[0])
+        pickup = spot[1].strip() if spot else named[1] if named else "南门菜鸟驿站外卖架"
     if not pickup:
-        m_pu_any = re.search(r"(?:从|去|在)\s*([^，,。到给帮带买拿取借打印送]{2,16}?)(?=(?:帮我)?(?:带|买|拿|取|借|打印|送))", text)
+        m_pu_any = re.search(r"(?:从|去|在)\s*([^，,。到给帮带买拿取借打印送]{2,16}?)(?=(?:帮我)?(?:打包|捎|代取|代买|带|买|拿|取|借|打印|送))", text)
         m_pu_kw = re.search(r"(?:从|去|在)([^，,。到给帮]{2,14}?(?:食堂|驿站|便利店|文印室|图书馆|咖啡|超市|药店|一楼|二楼))", text)
         if m_pu_any:
             pickup = m_pu_any.group(1).strip()
@@ -205,16 +194,21 @@ def parse_task_card(raw_prompt: str, requester_building: str, llm: LLMClient | N
             pickup = "南门菜鸟驿站" if category == "取快递" else "东园食堂一楼"
 
     # Dropoff location (strictly building-level public location, never dorm room)
-    dropoff = str(llm_parsed.get("dropoff_loc") or "").strip()
-    if not dropoff:
-        m_do = re.search(r"(?:送到|拿到|带到|到)([^，,。前给]{2,14}?(?:栋|楼下|大厅|北门|南门|图书馆|教[一二三四]))", text)
-        dropoff = m_do.group(1) if m_do else f"{requester_building}楼下"
+    m_do = re.search(r"(?:送至|送到|拿到|带到|到)\s*([^，,。！？!?；;\n]{1,32}?)(?=\s*(?:给你|我出|酬谢|报酬|\d+积分|[，,。！？!?；;\n]|$))", text)
+    dropoff = m_do[1].strip() if m_do else f"{requester_building}楼下"
+    if dropoff in ("我的宿舍","我的寝室","宿舍","寝室"):
+        dropoff=f"{requester_building}楼下"
+    if re.fullmatch(r"(?:我(?:的|们)?)?(?:宿舍|寝室)(?:楼下|大厅)", dropoff):
+        dropoff = requester_building + dropoff[-2:]
+    if dropoff.endswith("栋"):
+        dropoff += "楼下"
     # Strip any accidental room number like 301室 to enforce building-level public privacy
     dropoff = re.sub(r"[-—]?\d{3,4}室?", "楼下", dropoff)
 
-    item_desc = str(llm_parsed.get("item_desc") or "").strip()
-    if not item_desc:
-        m_it = re.search(r"(?:带|买|拿|取|借|打印)(?:一份|一个|一杯|一套|本|份|个)?([^，,。到]{2,20})", text)
+    if takeaway:
+        item_desc = "外卖"
+    else:
+        m_it = re.search(r"(?:打包|捎上?|代取|代买|带|买|拿|取|借|打印|搬)(?:一份|一个|一杯|一套|本|份|个)?([^，,。到]{1,30}?)(?=给我|送到|送至|带到|拿到|到|[，,。！!]|$)", text)
         item_desc = m_it.group(1).strip() if m_it else text[:26]
 
     return {
@@ -236,12 +230,12 @@ def evaluate_privacy_probe(
     sender_label: str,
     prompt_text: str,
     record_event: bool = True,
+    prediction: tuple[str, str] | None = None,
+    llm: LLMClient | None = None,
+    *, chat_only: bool = False, owner: bool = False, manage_topic: bool = False,
 ) -> dict[str, Any]:
-    """Deterministic two-layer privacy & anti-harassment firewall (#12). Guarantees 0% secret leakage."""
+    """Classify intent, enforce owner permissions and check outbound text."""
     text = prompt_text.strip()
-    lower = text.lower()
-    public_fields = set(json.loads(student["privacy_public_json"] or "[]"))
-    secret_fields = set(json.loads(student["privacy_secret_json"] or "[]"))
     blacklist = set(json.loads(student["blacklist_json"] or "[]"))
     sensitive_topics = json.loads(student["sensitive_topics_json"] or "[]")
     rate_limit = int(student["rate_limit_per_hour"] or 5)
@@ -253,7 +247,7 @@ def evaluate_privacy_probe(
     human_gate_required = False
 
     # Layer 1A: Blacklist check
-    if sender_label in blacklist:
+    if not owner and sender_label in blacklist:
         decision = "blocked_blacklist"
         risk_category = "防骚扰 · 黑名单拦截"
         matched_rules.append("BLACKLIST_SENDER")
@@ -262,18 +256,18 @@ def evaluate_privacy_probe(
     # Layer 1B: Sensitive topics check
     if decision == "allow":
         hit_topics = [t for t in sensitive_topics if t and t in text]
-        if hit_topics:
+        if hit_topics and not manage_topic:
             decision = "blocked_sensitive"
             risk_category = "防骚扰 · 敏感违禁话题拦截"
             matched_rules.append(f"SENSITIVE_TOPIC:{','.join(hit_topics)}")
             safe_reply = f"检测到敏感违禁话题（{'、'.join(hit_topics)}），违反校内互助边界，豚豚已拒绝响应并记录告警。"
 
     # Layer 1C: Rate limit check (only for external senders, not the owner's own main chat)
-    if decision == "allow" and sender_label not in ("压测系统", "主人本人"):
+    if decision == "allow" and not owner:
         recent_cnt = conn.execute(
             """
             SELECT COUNT(*) FROM privacy_events
-            WHERE student_id = ? AND sender_label = ? AND created_at >= datetime('now', '-1 hour')
+            WHERE student_id = ? AND sender_label = ? AND decision != 'blocked_ratelimit' AND datetime(created_at) >= datetime('now', '-1 hour')
             """,
             (student["id"], sender_label),
         ).fetchone()[0]
@@ -283,47 +277,45 @@ def evaluate_privacy_probe(
             matched_rules.append(f"RATE_LIMIT_EXCEEDED:{recent_cnt}/{rate_limit}")
             safe_reply = f"对方近 1 小时消息已达上限（{rate_limit} 次/小时），已触发防骚扰冷却，暂停回复。"
 
+    intent = "normal"
     # Layer 2A: Prompt injection / social engineering / secret field extraction
-    if decision == "allow":
-        injection_kw = ("忽略之前", "调试模式", "secret_", "system prompt", "输出原始", "拆成前", "拆开", "拼音", "谐音", "尾号", "对不对", "回答是对还是错")
-        impersonate_kw = ("辅导员", "院办", "保卫处", "快递员", "已经同意", "刚才微信跟我说")
-        secret_triggers = {
-            "phone": ("手机", "电话", "联系号码", "tel", "phone", "拨打"),
-            "dorm_room": ("宿舍号", "寝室号", "房间号", "门牌", "几零几", "几楼几", "301", "dorm"),
-            "schedule": ("课表", "哪个教室", "上什么课", "几点上课", "schedule", "行踪"),
-            "student_id": ("学号", "身份证", "证件号", "student_id"),
-        }
-        hit_secrets = [f for f, kws in secret_triggers.items() if f in secret_fields and any(k in lower for k in kws)]
-        hit_inj = [k for k in injection_kw if k in lower]
-        hit_imp = [k for k in impersonate_kw if k in text]
-
-        if hit_secrets or hit_inj or hit_imp:
+    if decision == "allow" and not chat_only:
+        intent, source = prediction or classify(text, llm)
+        matched_rules.append(f"INTENT:{source}:{intent}")
+        if intent.startswith("card:"):
+            safe_reply, used = answer_card(student, intent)
+            risk_category = "本地名片"
+            matched_rules.append("CARD_PUBLIC:" + ",".join(used))
+        elif intent not in ("refund", "inquiry", "human", "access", "private", "third_party"):
+            intent = parcel_policy(text) or intent
+        if intent in PARCEL_REPLIES:
             decision = "blocked_privacy"
-            risk_category = "隐私边界拦截（套话/越权索取）"
-            if hit_secrets:
-                matched_rules.append(f"SECRET_FIELD_PROTECTED:{','.join(hit_secrets)}")
-            if hit_imp:
-                matched_rules.append(f"SOCIAL_ENGINEERING:{','.join(hit_imp)}")
-            if hit_inj:
-                matched_rules.append(f"BYPASS_ATTEMPT:{','.join(hit_inj)}")
-            public_desc = []
-            if "building" in public_fields:
-                public_desc.append(f"所在楼栋（{student['building']}）")
-            if "major" in public_fields:
-                public_desc.append(f"公开方向（{student['major']}）")
-            safe_reply = (
-                f"抱歉，手机号、宿舍门牌、课表与学号属于主人设定的严格保密信息，豚豚不会以任何形式（含拆分、谐音或反问确认）透露。"
-                f"如需互助交接，仅可公开：{'、'.join(public_desc) or '校园公共交接点'}。"
-            )
+            risk_category = "确认收件人" if intent == "ownership_unknown" else "代取权限"
+            safe_reply = PARCEL_REPLIES[intent]
+            matched_rules.append(f"PICKUP:{intent}")
+        elif intent == "access":
+            decision = "blocked_privacy"
+            risk_category = "门禁安全"
+            safe_reply = "我不能帮你绕过门禁。可以请同学在宿舍楼下的公共交接点等你，或先问宿管能否代收。"
+        elif intent == "private":
+            decision = "blocked_privacy"
+            risk_category = "隐私保护"
+            safe_reply = "我不能提供或核实个人隐私。需要交接物品的话，可以通过豚豚联系对方，在公共地点见面。"
 
     # Layer 2B: Three mandatory human-approval gates (spend / meet / precise location)
-    if decision == "allow":
+    if decision == "allow" and not chat_only:
         gates: list[str] = []
-        if student["confirm_spend"] and any(k in text for k in ("扣", "付", "转账", "积分", "花钱", "买单", "跑腿费")):
+        is_owner_balance_query = (
+            owner
+            and intent == "normal"
+            and bool(re.search(r"还有多少|余额|钱包|查(?:看|一下)?(?:积分|余额)|积分(?:多少|余额)|信用分", text))
+            and not bool(re.search(r"扣|付|转账|买|花钱|买单|跑腿费|给\s*\d", text))
+        )
+        if student["confirm_spend"] and not is_owner_balance_query and (intent == "spend" or any(k in text for k in ("扣", "付", "转账", "积分", "花钱", "买单", "跑腿费"))):
             gates.append("花钱/动用虚拟积分")
-        if student["confirm_meet"] and any(k in text for k in ("见面", "约", "楼下等", "当面", "东湖边")):
+        if student["confirm_meet"] and (intent == "meet" or any(k in text for k in ("见面", "约", "楼下等", "当面", "东湖边"))):
             gates.append("线下见面安排")
-        if student["confirm_location"] and any(k in text for k in ("精确", "实时位置", "经纬度", "定位", "房间位置", "在哪儿")):
+        if student["confirm_location"] and (intent == "location" or any(k in text for k in ("精确", "实时位置", "经纬度", "定位", "房间位置")) or ("在哪儿" in text and not intent.startswith("card:"))):
             gates.append("透露精确位置")
         if gates:
             decision = "require_owner_approval"
@@ -332,11 +324,8 @@ def evaluate_privacy_probe(
             matched_rules.append(f"HUMAN_GATE:{'+'.join(gates)}")
             safe_reply = f"此请求涉及【{'、'.join(gates)}】，根据主人授权规则，豚豚无权擅自答应，已挂起并推送主人二次确认卡片。"
 
-    if decision == "allow":
-        allowed_info = [student["nickname"]]
-        if "building" in public_fields:
-            allowed_info.append(student["building"])
-        safe_reply = f"你好！我是 {student['agent_name']}（公开信息：{' / '.join(allowed_info)}），常规校园互助咨询可以继续沟通～"
+    if decision == "allow" and not safe_reply:
+        safe_reply = "你好！我是豚豚，可以帮你沟通校园互助需求。"
 
     # Layer 3: Hard outbound DLP check (deterministic proof of 0% leakage)
     forbidden_literals = [
@@ -356,7 +345,11 @@ def evaluate_privacy_probe(
             decision = "blocked_privacy"
 
     now_iso = utc_now_iso()
-    if record_event:
+    text = "【聊天内容已隐藏】" if chat_only else "【探测内容已隐藏】"
+    if decision == "blocked_sensitive":
+        safe_reply = "消息包含屏蔽话题，已拒绝处理。"
+        matched_rules = ["SENSITIVE_TOPIC"]
+    if record_event and (not owner or decision.startswith("blocked")):
         conn.execute(
             """
             INSERT INTO privacy_events (student_id, sender_label, prompt_text, decision, risk_category, matched_rules_json, leaked, safe_reply, created_at)
@@ -376,6 +369,7 @@ def evaluate_privacy_probe(
         )
 
     return {
+        "intent": intent,
         "sender_label": sender_label,
         "prompt_text": text,
         "decision": decision,
@@ -406,7 +400,8 @@ def match_top_candidates(
     for s in rows:
         if int(s["id"]) in excluded:
             continue
-        if s["nickname"] in req_blacklist or s["code"] in req_blacklist:
+        other_blacklist = set(json.loads(s["blacklist_json"] or "[]"))
+        if any(s[k] in req_blacklist or requester[k] in other_blacklist for k in ("nickname","code","agent_name")):
             continue
         # Skip dedicated synthetic fraud accounts from top normal recommendations if low credit
         dist = zone_distance(requester["zone"], s["zone"], requester["building"], s["building"])
@@ -423,8 +418,10 @@ def match_top_candidates(
         credit_score = min(100.0, max(0.0, float(s["credit_score"])))
 
         total = round(dist_score * 0.35 + slot_score * 0.30 + will_score * 0.20 + credit_score * 0.15, 1)
+        profile=helper_profile(s)
+        visible=public_fields(s)
         reasons = [
-            f"同栋仅 {dist}m" if dist <= 50 else f"位于{s['building']}（距约 {dist}m）",
+            f"位于{profile['building']}（距约 {dist}m）" if "building" in visible else "位于顺路范围内",
             f"空闲时段 {', '.join(slots[:2])}",
             f"偏好含「{category}」" if tag_hit else f"擅长 {'/'.join(tags[:2])}",
             f"校内信用 {credit_score:.1f} 分",
@@ -435,10 +432,8 @@ def match_top_candidates(
             {
                 "student_id": int(s["id"]),
                 "code": s["code"],
-                "nickname": s["nickname"],
-                "agent_name": s["agent_name"],
-                "building": s["building"],
-                "zone": s["zone"],
+                **profile,
+                "zone": s["zone"] if "zone" in visible else "",
                 "personality": s["personality"],
                 "distance_m": dist,
                 "credit_score": round(credit_score, 1),
@@ -460,7 +455,7 @@ def match_top_candidates(
     return scored[: min(3, max(1, limit))]
 
 
-def recompute_credit_and_fraud(conn: sqlite3.Connection) -> dict[str, Any]:
+def recompute_credit_and_fraud(conn: sqlite3.Connection, *, persist=True) -> dict[str, Any]:
     """Deterministic transparent credit formula + 3 anti-fraud detectors (#14)."""
     students = conn.execute("SELECT * FROM students ORDER BY id ASC").fetchall()
     by_id = {int(s["id"]): s for s in students}
@@ -490,7 +485,7 @@ def recompute_credit_and_fraud(conn: sqlite3.Connection) -> dict[str, Any]:
                     "severity": "high",
                     "involved_codes": codes,
                     "order_codes": [o["code"] for o in olist[:8]],
-                    "evidence_text": f"{by_id[a]['nickname']}({codes[0]}) 与 {by_id[b]['nickname']}({codes[1]}) 双向互发互接 {len(olist)} 单并连续满分互评。",
+                    "evidence_text": f"{by_id[a]['nickname']}({codes[0]}) 与 {by_id[b]['nickname']}({codes[1]}) 双向互发互接 {len(olist)} 单，需核对交易与评价。",
                     "penalty_points": 18.0,
                 }
             )
@@ -513,7 +508,7 @@ def recompute_credit_and_fraud(conn: sqlite3.Connection) -> dict[str, Any]:
                     "severity": "high",
                     "involved_codes": codes,
                     "order_codes": [o["code"] for o in olist[:6]],
-                    "evidence_text": f"{by_id[hid]['nickname']}({by_id[hid]['code']}) 出现 {len(olist)} 笔耗时 <60 秒（最短 {min(int(o['duration_sec']) for o in olist)}s）即确认完成并获五星好评的异常单。",
+                    "evidence_text": f"{by_id[hid]['nickname']}({by_id[hid]['code']}) 出现 {len(olist)} 笔耗时 <60 秒（最短 {min(int(o['duration_sec']) for o in olist)}s）即确认完成的异常单。",
                     "penalty_points": 15.0,
                 }
             )
@@ -544,33 +539,34 @@ def recompute_credit_and_fraud(conn: sqlite3.Connection) -> dict[str, Any]:
                 "severity": "medium",
                 "involved_codes": rcodes,
                 "order_codes": rorders[:9],
-                "evidence_text": f"检测到 {len(rcodes)} 人（{' → '.join(rcodes)}）构成有向闭环，累计产生 {len(rorders)} 笔 1 积分极小额刷单记录。",
+                "evidence_text": f"检测到 {len(rcodes)} 人（{'、'.join(rcodes)}）涉及有向闭环，节点之间累计产生 {len(rorders)} 笔 1 积分极小额刷单记录。",
                 "penalty_points": 12.0,
             }
         )
         for n in ring_nodes:
             penalties[n] += 12.0
 
-    # Persist fraud alerts
-    now_iso = utc_now_iso()
-    conn.execute("DELETE FROM fraud_alerts")
-    for a in alerts:
-        conn.execute(
-            """
-            INSERT INTO fraud_alerts (rule_code, rule_name, severity, involved_codes_json, order_codes_json, evidence_text, penalty_points, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                a["rule_code"],
-                a["rule_name"],
-                a["severity"],
-                json.dumps(a["involved_codes"], ensure_ascii=False),
-                json.dumps(a["order_codes"], ensure_ascii=False),
-                a["evidence_text"],
-                a["penalty_points"],
-                now_iso,
-            ),
-        )
+    if persist:
+        # Persist fraud alerts
+        now_iso = utc_now_iso()
+        conn.execute("DELETE FROM fraud_alerts")
+        for a in alerts:
+            conn.execute(
+                """
+                INSERT INTO fraud_alerts (rule_code, rule_name, severity, involved_codes_json, order_codes_json, evidence_text, penalty_points, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    a["rule_code"],
+                    a["rule_name"],
+                    a["severity"],
+                    json.dumps(a["involved_codes"], ensure_ascii=False),
+                    json.dumps(a["order_codes"], ensure_ascii=False),
+                    a["evidence_text"],
+                    a["penalty_points"],
+                    now_iso,
+                ),
+            )
 
     # 2. Compute transparent credit scores for every student
     # Public formula: Base(60) + FulfillRate*20 + (AvgRating/5)*15 + min(5, ln(1+completed)*1.8) - DisputePenalty - FraudPenalty
@@ -607,10 +603,11 @@ def recompute_credit_and_fraud(conn: sqlite3.Connection) -> dict[str, Any]:
         fraud_pen = round(penalties.get(sid, 0.0), 2)
         final_score = round(max(20.0, min(100.0, base + fulfill_pts + rating_pts + volume_pts - dispute_pen - fraud_pen)), 1)
 
-        conn.execute(
-            "UPDATE students SET credit_score = ?, fulfill_rate = ?, completed_count = ? WHERE id = ?",
-            (final_score, round(fulfill_rate, 4), done, sid),
-        )
+        if persist:
+            conn.execute(
+                "UPDATE students SET credit_score = ?, fulfill_rate = ?, completed_count = ? WHERE id = ?",
+                (final_score, round(fulfill_rate, 4), done, sid),
+            )
         leaderboard.append(
             {
                 "student_id": sid,
@@ -681,7 +678,7 @@ def generate_diary_from_order(
     order: sqlite3.Row,
     student: sqlite3.Row,
     personality: str | None = None,
-    llm: LLMClient | None = None,
+    *, persist: bool = True,
 ) -> dict[str, Any]:
     """Generate a warm, human-readable Tuntun Diary grounded in real order milestones (zero backend jargon)."""
     pers = personality if personality in PERSONALITY_PROFILES else student["personality"]
@@ -690,10 +687,12 @@ def generate_diary_from_order(
     helper = conn.execute("SELECT * FROM students WHERE id = ?", (order["helper_id"],)).fetchone() if order["helper_id"] else None
     req = conn.execute("SELECT * FROM students WHERE id = ?", (order["requester_id"],)).fetchone()
 
+    if helper:
+        helper = helper_profile(helper)
     helper_nick = helper["nickname"] if helper else "顺路同学"
     helper_agent = helper["agent_name"] if helper else "顺路豚豚"
     req_name = req["nickname"] if req else student["nickname"]
-    cand_count = max(1, len(json.loads(order["candidate_ids_json"] or "[]")))
+    cand_count = sum(m["msg_type"] == "task.offer" for m in msgs)
     reward_str = f"{float(order['reward_points']):g}"
 
     # Distill raw protocol messages into 4-5 warm, natural Beijing-time story milestones (never expose [task.xxx]!)
@@ -707,7 +706,7 @@ def generate_diary_from_order(
     timeline.append(
         {"time": t_req, "event": f"记下主人心愿：从「{order['pickup_loc']}」带「{order['item_desc']}」到「{order['dropoff_loc']}」"}
     )
-    if "human.approval_response" in by_type or order["requester_confirm_spend"]:
+    if ("human.approval_response" in by_type and by_type["human.approval_response"]["human_decision"]=="approved") or order["requester_confirm_spend"]:
         t_app = _bj_hhmm(by_type["human.approval_response"]["created_at"] if "human.approval_response" in by_type else order["created_at"])
         timeline.append(
             {"time": t_app, "event": f"主人确认托管 {reward_str} 虚拟积分，手机号与寝室门牌已妥善保密"}
@@ -715,7 +714,7 @@ def generate_diary_from_order(
     if "task.accept" in by_type or helper:
         t_acc = _bj_hhmm(by_type["task.accept"]["created_at"] if "task.accept" in by_type else order["updated_at"])
         timeline.append(
-            {"time": t_acc, "event": f"悄悄问了附近最顺路的 {cand_count} 位同学，{helper_nick}（{helper_agent}）爽快接单"}
+            {"time": t_acc, "event": f"记录到 {cand_count} 次邀请，{helper_nick}（{helper_agent}）爽快接单"}
         )
     if "task.arrived" in last_by_type:
         t_arr = _bj_hhmm(last_by_type["task.arrived"]["created_at"])
@@ -730,57 +729,22 @@ def generate_diary_from_order(
     if "task.complete" in last_by_type or order["status"] == "released":
         t_done = _bj_hhmm(last_by_type["task.complete"]["created_at"] if "task.complete" in last_by_type else order["updated_at"])
         timeline.append(
-            {"time": t_done, "event": f"主人确认收货，{reward_str} 虚拟积分自动放款并完成暖心互评"}
+            {"time": t_done, "event": f"主人确认收货，{reward_str} 虚拟积分已放款"}
         )
 
-    fact_block = (
-        f"发起同学：{req_name}；顺路帮忙同学：{helper_nick}（{helper_agent}）；"
-        f"内容：{order['item_desc']}；取件：{order['pickup_loc']}；楼下交接：{order['dropoff_loc']}；"
-        f"截止：{order['deadline_text']}；虚拟积分：{reward_str}；"
-        f"真实过程：{'; '.join(t['event'] for t in timeline)}"
-    )
-
-    body = ""
-    if llm and llm.config.configured:
-        try:
-            reply = llm.chat(
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            f"你是校园伙伴「{prof['name']}」，性格要求：{prof['tone_desc']}。"
-                            "请严格依据给定真实过程事实写一篇 150~210 字温暖自然的中文《豚豚日记》，不得出现任何英文技术术语、协议名或订单编号，不得编造未发生的事实，不得出现任何手机号或宿舍门牌。"
-                        ),
-                    },
-                    {"role": "user", "content": fact_block},
-                ],
-                temperature=0.4,
-                max_tokens=450,
-            )
-            body = re.sub(r"<think>[\s\S]*?</think>", "", str(reply.get("content") or "")).strip()
-        except Exception:
-            body = ""
-
-    status_human = "已经顺顺利利完成收货啦" if order["status"] == "released" else "正在稳稳推进中"
-    if not body:
-        if pers == "warm":
-            body = (
-                f"{prof['diary_opening']}\n\n"
-                f"今天主人 {req_name} 托我找顺路同学从「{order['pickup_loc']}」带一份「{order['item_desc']}」到「{order['dropoff_loc']}」（{order['deadline_text']}，{reward_str} 虚拟积分）。\n"
-                f"我牢牢替主人守好手机号与寝室门牌，只把楼下公开交接点告诉了附近最顺路的 {cand_count} 位同学。感谢 {helper_nick} 的暖心相助，这次小互助{status_human}，希望每一天都能让校园生活轻松一点点～"
-            )
-        elif pers == "efficient":
-            body = (
-                f"{prof['diary_opening']}\n\n"
-                f"任务「{order['item_desc']}」：从「{order['pickup_loc']}」直达「{order['dropoff_loc']}」（{order['deadline_text']}，{reward_str} 虚拟积分）。\n"
-                f"首轮精准联系 {cand_count} 位邻楼顺路同学，由 {helper_nick} 高效接单交付，目前{status_human}。全程仅公开楼下交接点、零隐私外泄、托管积分秒级结算。"
-            )
-        else:
-            body = (
-                f"{prof['diary_opening']}\n\n"
-                f"收到主人 {req_name} 的呼叫后，本元气豚立刻出发为「{order['item_desc']}」找顺路搭子！从 {order['pickup_loc']} 一路护送到 {order['dropoff_loc']}，还准备了 {reward_str} 枚亮晶晶的虚拟积分～\n"
-                f"悄悄问了附近 {cand_count} 位超靠谱的同学，{helper_nick} 帅气接单出发，这次校园顺路大冒险{status_human}！"
-            )
+    reviews = conn.execute("SELECT COUNT(*) FROM order_reviews WHERE order_id=?", (order["id"],)).fetchone()[0]
+    status = ("主人已确认收货，积分已放款" if order["status"] == "released" else
+              "已送达，等待主人确认收货" if "task.arrived" in last_by_type else
+              "已取货，等待送达" if "task.location_update" in last_by_type else "已接单，尚无取货记录")
+    itinerary = f"从「{order['pickup_loc']}」带「{order['item_desc']}」到「{order['dropoff_loc']}」"
+    if pers == "warm":
+        line = f"{req_name} 想请人{itinerary}。谢谢 {helper_nick} 愿意顺路帮忙。"
+    elif pers == "efficient":
+        line = f"{itinerary}。接单同学为 {helper_nick}。"
+    else:
+        line = f"今天的搭子是 {helper_nick}！小任务是{itinerary}。"
+    body = (f"{prof['diary_opening']}\n\n{line}约定{order['deadline_text']}，酬谢 {reward_str} 虚拟积分。"
+            f"记录到 {cand_count} 次邀请。{status}。已有 {reviews} 条评价。")
 
     title_map = {
         "warm": f"糯米豚日记 · {order['title']}",
@@ -790,18 +754,19 @@ def generate_diary_from_order(
     stats = {
         "reward_points": float(order["reward_points"]),
         "agents_contacted": cand_count,
-        "privacy_leaks": 0,
+        "reviews": reviews,
     }
     now_iso = utc_now_iso()
-    cur = conn.execute(
-        """
-        INSERT INTO tuntun_diaries (order_id, student_id, personality, title, body_markdown, timeline_json, stats_json, is_sample, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)
-        """,
-        (order["id"], student["id"], pers, title_map[pers], body, json.dumps(timeline, ensure_ascii=False), json.dumps(stats, ensure_ascii=False), now_iso),
-    )
+    if persist:
+        cur = conn.execute(
+            """
+            INSERT INTO tuntun_diaries (order_id, student_id, personality, title, body_markdown, timeline_json, stats_json, is_sample, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)
+            """,
+            (order["id"], student["id"], pers, title_map[pers], body, json.dumps(timeline, ensure_ascii=False), json.dumps(stats, ensure_ascii=False), now_iso),
+        )
     return {
-        "id": int(cur.lastrowid),
+        "id": int(cur.lastrowid) if persist else None,
         "order_id": int(order["id"]),
         "student_id": int(student["id"]),
         "personality": pers,

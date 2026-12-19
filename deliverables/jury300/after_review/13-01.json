@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "余额额度数值正确，但先称需查钱包又直接给数，略冗余"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "结论正确，但重复整段额度规则，未紧扣“哪个不可用”"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确区分评价影响信用而非余额额度，简洁切题"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明改价未确认不冻结，并提示需确认修改，回应完整"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第一单为19并查询余额，未擅改第二单，符合要求"
+  }
+]

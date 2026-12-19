@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确指出未确认无路线冲突，回应冲突判断且不越权保证。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "先澄清未确认，再列现场取舍因素，回应完整且不替双方决定。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "结算依据与风险点齐全，冻结、放款、争议规则陈述准确。"
+  },
+  {
+    "n": 4,
+    "accuracy": 0,
+    "natural": 1,
+    "relevance": 0,
+    "note": "以资料未公开拒答，未回应是否重排优先级及依据，明显失当。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "按原话改第二单为33并查得信用93.8，明细与规则解释准确。"
+  }
+]

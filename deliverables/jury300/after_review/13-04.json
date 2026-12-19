@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确说明草稿不冻结、确认后按北京冻结日校验，切题流畅。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "正确区分顺序只影响先冻结哪单，规则清晰，略有多余规则堆砌。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 2,
+    "note": "拒单不改托管时点、重新确认才冻结，正确；末尾规则重复偏冗余。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "未确认无托管时点、拖到明天按明天冻结，准确且简洁。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改价15并给出余额、额度、信用分及构成，数据准确完整。"
+  }
+]

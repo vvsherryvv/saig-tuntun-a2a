@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 0,
+    "natural": 2,
+    "relevance": 1,
+    "note": "误称蛋糕单是草稿且无接单人，与待确认订单事实矛盾"
+  },
+  {
+    "n": 2,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "独立校验方向对，但称第一单未冻结与待确认事实不符"
+  },
+  {
+    "n": 3,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "仲裁看证据合理，但称两单未确认不构成异常需核验"
+  },
+  {
+    "n": 4,
+    "accuracy": 1,
+    "natural": 2,
+    "relevance": 2,
+    "note": "独立判断合理，但未确认不冻结的前提与事实不符"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "改单为11分并正确报余额、专业和额度，回应完整"
+  }
+]

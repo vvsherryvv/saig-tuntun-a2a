@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "准确区分草稿与派单，点明两单未冻结未邀约，回应完整。"
+  },
+  {
+    "n": 2,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "说明转派单仍需逐单确认，不会自动派出，切题清晰。"
+  },
+  {
+    "n": 3,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "正确说明草稿不进接单分母，并区分发单与接单统计。"
+  },
+  {
+    "n": 4,
+    "accuracy": 2,
+    "natural": 2,
+    "relevance": 2,
+    "note": "明确只改第二单不影响其他内容，且未实际改动，准确。"
+  },
+  {
+    "n": 5,
+    "accuracy": 2,
+    "natural": 1,
+    "relevance": 1,
+    "note": "改单与专业查询正确，但额外输出预览且编号从2起，略冗余。"
+  }
+]

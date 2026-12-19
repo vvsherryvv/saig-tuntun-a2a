@@ -21,3 +21,15 @@ __pycache__/
 .env.local
 .DS_Store
 Thumbs.db
+
+# Local environment variants, credentials and SQLite sidecars
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*.sqlite
+*.sqlite3
+*.sqlite*-wal
+*.sqlite*-shm
+*.db-journal
